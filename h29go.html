@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H29後 3級 生産管理オペレーション (Furigana完備)</title>
+<style>
+  :root {
+    --primary: #1d4ed8;
+    --primary-hover: #1e40af;
+    --bg: #f3f4f6;
+    --card: #ffffff;
+    --text: #111827;
+    --muted: #4b5563;
+    --border: #e5e7eb;
+    --correct-bg: #def7ec;
+    --correct-border: #0e9f6e;
+    --wrong-bg: #fde8e8;
+    --wrong-border: #f05252;
+    --bookmark-bg: #fef3c7;
+    --bookmark-border: #d97706;
+    --header-bg: #0f172a;
+    --sub-bg: #f8fafc;
+    --pill-bg: #eff6ff;
+    --pill-text: #1e40af;
+    --pill-border: #bfdbfe;
+  }
+  body.theme-dark {
+    --bg: #0b1120;
+    --card: #111827;
+    --text: #f3f4f6;
+    --muted: #9ca3af;
+    --border: #1f2937;
+    --correct-bg: #064e3b;
+    --correct-border: #10b981;
+    --wrong-bg: #7f1d1d;
+    --wrong-border: #f87171;
+    --bookmark-bg: #451a03;
+    --bookmark-border: #f59e0b;
+    --header-bg: #020617;
+    --sub-bg: #0f172a;
+    --pill-bg: #172554;
+    --pill-text: #93c5fd;
+    --pill-border: #1d4ed8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    line-height: 2.15;
+  }
+  ruby { ruby-align: center; ruby-position: over; }
+  rt {
+    font-size: 0.58em;
+    color: var(--muted);
+    font-weight: normal;
+    letter-spacing: 0;
+    user-select: none;
+  }
+  body.no-furi rt { display: none; }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--header-bg);
+    color: #fff;
+    padding: 12px 18px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.22);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 0.96rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .timer {
+    background: #1e293b;
+    border: 1px solid #334155;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 7px 11px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.83rem;
+    transition: background 0.15s, transform 0.05s;
+    line-height: 1.3;
+  }
+  .btn:hover { background: var(--primary-hover); }
+  .btn:active { transform: scale(0.98); }
+  .btn-secondary { background: #334155; }
+  .btn-secondary:hover { background: #475569; }
+  .btn-active { background: #0e9f6e; }
+  .btn-active:hover { background: #057a55; }
+
+  .container {
+    max-width: 980px;
+    margin: 18px auto;
+    padding: 0 14px 80px;
+  }
+  .info-banner {
+    background: var(--card);
+    border-left: 4px solid var(--primary);
+    border-top: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 13px 16px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.92rem;
+    line-height: 1.8;
+  }
+  .score-pill {
+    background: var(--pill-bg);
+    color: var(--pill-text);
+    border: 1px solid var(--pill-border);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.88rem;
+  }
+
+  .nav-panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+  }
+  .nav-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter-btn {
+    background: var(--sub-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  .filter-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .palette {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+    gap: 6px;
+  }
+  .pal-btn {
+    border: 1px solid var(--border);
+    background: var(--sub-bg);
+    color: var(--text);
+    border-radius: 6px;
+    padding: 5px 0;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.3;
+    position: relative;
+  }
+  .pal-btn.answered { background: var(--pill-bg); border-color: var(--primary); color: var(--pill-text); }
+  .pal-btn.correct { background: var(--correct-bg); border-color: var(--correct-border); }
+  .pal-btn.wrong { background: var(--wrong-bg); border-color: var(--wrong-border); }
+  .pal-btn.bookmarked::after {
+    content: "★";
+    position: absolute;
+    top: -6px;
+    right: -2px;
+    font-size: 0.72rem;
+    color: #d97706;
+  }
+
+  .result-box {
+    display: none;
+    background: var(--card);
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+    line-height: 1.7;
+  }
+  .result-score { font-size: 1.85rem; font-weight: 800; color: var(--primary); margin: 6px 0; }
+  .badge-pass { display: inline-block; background: #0e9f6e; color: #fff; padding: 3px 14px; border-radius: 999px; font-weight: 700; }
+  .badge-fail { display: inline-block; background: #dc2626; color: #fff; padding: 3px 14px; border-radius: 999px; font-weight: 700; }
+
+  .q-card {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+  }
+  .q-card.hidden-by-filter { display: none; }
+  .q-card.is-correct { border-color: var(--correct-border); border-width: 2px; }
+  .q-card.is-wrong { border-color: var(--wrong-border); border-width: 2px; }
+  .q-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .q-title { font-weight: 700; font-size: 1.02rem; flex: 1; }
+  .q-num {
+    display: inline-block;
+    background: var(--pill-bg);
+    color: var(--pill-text);
+    border: 1px solid var(--pill-border);
+    padding: 1px 9px;
+    border-radius: 5px;
+    margin-right: 8px;
+    font-size: 0.88rem;
+  }
+  .bm-btn {
+    background: var(--sub-bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    line-height: 1.4;
+  }
+  .bm-btn.active { background: var(--bookmark-bg); border-color: var(--bookmark-border); color: #d97706; }
+
+  .q-sub {
+    background: var(--sub-bg);
+    border: 1px solid var(--border);
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    font-size: 0.92rem;
+    line-height: 2.0;
+    overflow-x: auto;
+  }
+  .q-sub table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 6px;
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+  .q-sub th, .q-sub td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+  .q-sub th { background: var(--pill-bg); color: var(--pill-text); }
+
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .opt-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .opt-label:hover { background: var(--sub-bg); }
+  .opt-label input[type="radio"] { margin-top: 10px; transform: scale(1.15); cursor: pointer; flex-shrink: 0; }
+  .opt-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    border-radius: 5px;
+    background: var(--pill-bg);
+    color: var(--pill-text);
+    border: 1px solid var(--pill-border);
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-top: 6px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .opt-label.ans-correct { background: var(--correct-bg); border-color: var(--correct-border); font-weight: 600; }
+  .opt-label.ans-wrong { background: var(--wrong-bg); border-color: var(--wrong-border); }
+
+  .feedback { margin-top: 10px; font-weight: 700; font-size: 0.93rem; display: none; }
+  .explanation {
+    display: none;
+    margin-top: 12px;
+    background: var(--sub-bg);
+    border-left: 4px solid var(--primary);
+    border-top: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    font-size: 0.92rem;
+    line-height: 2.05;
+  }
+  .explanation.show { display: block; }
+  .exp-header { font-weight: 700; color: var(--pill-text); margin-bottom: 4px; }
+  .exp-vi { color: var(--muted); line-height: 1.65; padding-top: 6px; margin-top: 6px; border-top: 1px dashed var(--border); }
+
+  .submit-area { text-align: center; margin-top: 26px; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+  .btn-lg { padding: 11px 20px; font-size: 0.94rem; }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    z-index: 200;
+  }
+  .toast.show { opacity: 1; }
+
+  @media (max-width: 768px) {
+    body { font-size: 16px; line-height: 2.15; }
+    rt { font-size: 0.62em; }
+    header { position: static; flex-direction: column; align-items: stretch; }
+    header h1 { font-size: 0.92rem; }
+    .controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .timer { grid-column: 1 / -1; text-align: center; }
+    .btn { width: 100%; }
+    .q-card { padding: 15px 14px; }
+    .submit-area { display: grid; grid-template-columns: 1fr; }
+    .btn-lg { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1><ruby><rb>平成</rb><rt>へいせい</rt></ruby>29<ruby><rb>年度</rb><rt>ねんど</rt></ruby> <ruby><rb>後期</rb><rt>こうき</rt></ruby> 3<ruby><rb>級</rb><rt>きゅう</rt></ruby> <ruby><rb>生産管理</rb><rt>せいさんかんり</rt></ruby>オペレーション（H29<ruby><rb>後</rb><rt>ご</rt></ruby>-042B01）</h1>
+  <div class="controls">
+    <span class="timer" id="timer">110:00</span>
+    <button type="button" class="btn btn-secondary" id="pauseBtn" onclick="togglePause()">Tạm dừng</button>
+    <button type="button" class="btn btn-secondary" id="instantBtn" onclick="toggleInstantCheck()">Chấm ngay: OFF</button>
+    <button type="button" class="btn btn-secondary" onclick="shuffleQuestions()">Xáo câu hỏi</button>
+    <button type="button" class="btn btn-secondary" onclick="shuffleOptionsOnly()">Xáo đáp án</button>
+    <button type="button" class="btn btn-active" id="furiBtn" onclick="toggleFuri()">Bật/Tắt Furi: ON</button>
+    <button type="button" class="btn btn-secondary" id="themeBtn" onclick="toggleTheme()">Theme: Light</button>
+    <button type="button" class="btn" onclick="gradeQuiz()">Nộp bài chấm điểm</button>
+    <button type="button" class="btn btn-secondary" onclick="resetQuiz()">Làm lại</button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="info-banner">
+    <div>
+      <strong>H29<ruby><rb>後</rb><rt>ご</rt></ruby>-042B01 3<ruby><rb>級</rb><rt>きゅう</rt></ruby> <ruby><rb>生産管理</rb><rt>せいさんかんり</rt></ruby>オペレーション</strong> — 40<ruby><rb>問</rb><rt>もん</rt></ruby> × 2.5<ruby><rb>点</rb><rt>てん</rt></ruby> = 100<ruby><rb>点</rb><rt>てん</rt></ruby>（<ruby><rb>合格基準</rb><rt>ごうかくきじゅん</rt></ruby> 70<ruby><rb>点</rb><rt>てん</rt></ruby>）
+    </div>
+    <span class="score-pill" id="headerScore">Điểm: -- / 100</span>
+  </div>
+
+  <div class="nav-panel">
+    <div class="nav-top">
+      <div id="progressText"><strong>Đã làm:</strong> 0 / 40 câu</div>
+      <div class="filter-group">
+        <button type="button" class="filter-btn active" id="flt_all" onclick="setFilter('all')">All (40)</button>
+        <button type="button" class="filter-btn" id="flt_unanswered" onclick="setFilter('unanswered')">Unanswered</button>
+        <button type="button" class="filter-btn" id="flt_correct" onclick="setFilter('correct')">Correct</button>
+        <button type="button" class="filter-btn" id="flt_wrong" onclick="setFilter('wrong')">Incorrect</button>
+        <button type="button" class="filter-btn" id="flt_bookmarked" onclick="setFilter('bookmarked')">Bookmarked ★</button>
+      </div>
+    </div>
+    <div class="palette" id="palette"></div>
+  </div>
+
+  <div class="result-box" id="resultBox">
+    <div><ruby><rb>試験結果</rb><rt>しけんけっか</rt></ruby> / Kết quả bài làm</div>
+    <div class="result-score" id="scoreText">0 / 100 点</div>
+    <div id="detailText" style="margin-bottom: 8px;"></div>
+    <div id="passBadge"></div>
+  </div>
+
+  <div id="quizContainer"></div>
+
+  <div class="submit-area">
+    <button type="button" class="btn btn-lg" onclick="gradeQuiz()">Nộp bài chấm điểm</button>
+    <button type="button" class="btn btn-secondary btn-lg" onclick="shuffleOptionsOnly()">Xáo đáp án (Fisher-Yates)</button>
+    <button type="button" class="btn btn-secondary btn-lg" onclick="shuffleQuestions()">Xáo câu hỏi</button>
+    <button type="button" class="btn btn-secondary btn-lg" onclick="exportResultJSON()">Xuất kết quả (JSON)</button>
+    <button type="button" class="btn btn-secondary btn-lg" onclick="resetQuiz()">Làm lại từ đầu</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'qlsx_h29go_ope_3_furi_v1';
+const DISPLAY_LABELS = ['ア', 'イ', 'ウ', 'エ'];
+const LABEL_TO_ID = { 'ア': 0, 'イ': 1, 'ウ': 2, 'エ': 3 };
+
+// Official H29後-042B01 3級 生産管理オペレーション answer key from image_953e07.png
+const EXACT_ANSWER_LABELS = [
+  'ウ','ア','エ','エ','ア','ウ','イ','イ','ウ','エ',
+  'ウ','ア','エ','イ','エ','イ','イ','ア','ウ','イ',
+  'ウ','ウ','エ','エ','ウ','イ','エ','ア','エ','イ',
+  'ア','エ','ア','エ','ウ','エ','エ','ウ','ウ','ア'
+];
+
+const QUESTIONS_FURI = [
+  {
+    q: "<ruby><rb>広義</rb><rt>こうぎ</rt></ruby>の<ruby><rb>生産管理</rb><rt>せいさんかんり</rt></ruby>の<ruby><rb>管理活動</rb><rt>かんりかつどう</rt></ruby>として<ruby><rb>不適切</rb><rt>ふてきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "<ruby><rb>購買管理</rb><rt>こうばいかんり</rt></ruby>",
+      "<ruby><rb>原価管理</rb><rt>げんかかんり</rt></ruby>",
+      "<ruby><rb>人事管理</rb><rt>じんじかんり</rt></ruby>",
+      "<ruby><rb>設備管理</rb><rt>せつびかんり</rt></ruby>"
+    ],
+    expJp: "<ruby><rb>広義</rb><rt>こうぎ</rt></ruby>の<ruby><rb>生産管理</rb><rt>せいさんかんり</rt></ruby>には<ruby><rb>購買管理</rb><rt>こうばいかんり</rt></ruby>・<ruby><rb>原価管理</rb><rt>げんかかんり</rt></ruby>・<ruby><rb>設備管理</rb><rt>せつびかんり</rt></ruby>などが<ruby><rb>含</rb><rt>ふく</rt></ruby>まれ、<ruby><rb>人事管理</rb><rt>じんじかんり</rt></ruby>は<ruby><rb>一般</rb><rt>いっぱん</rt></ruby>に<ruby><rb>含</rb><rt>ふく</rt></ruby>まれない。",
+    expVi: "Quản lý sản xuất nghĩa rộng gồm mua hàng, giá thành, thiết bị; quản lý nhân sự không thuộc phạm vi này."
+  },
+  {
+    q: "<ruby><rb>作業管理</rb><rt>さぎょうかんり</rt></ruby>の<ruby><rb>意義</rb><rt>いぎ</rt></ruby>と<ruby><rb>構成</rb><rt>こうせい</rt></ruby>に<ruby><rb>関</rb><rt>かん</rt></ruby>する<ruby><rb>記述</rb><rt>きじゅつ</rt></ruby>として<ruby><rb>不適切</rb><rt>ふてきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "JISの<ruby><rb>用語</rb><rt>ようご</rt></ruby>では、<ruby><rb>作業管理</rb><rt>さぎょうかんり</rt></ruby>に<ruby><rb>必要</rb><rt>ひつよう</rt></ruby>な<ruby><rb>基礎的技術</rb><rt>きそてきぎじゅつ</rt></ruby>は<ruby><rb>時間研究</rb><rt>じかんけんきゅう</rt></ruby>であると<ruby><rb>定義</rb><rt>ていぎ</rt></ruby>されている。",
+      "<ruby><rb>仕事</rb><rt>しごと</rt></ruby>の<ruby><rb>区分</rb><rt>くぶん</rt></ruby>における<ruby><rb>単位作業</rb><rt>たんいさぎょう</rt></ruby>は、ある<ruby><rb>作業目的</rb><rt>さぎょうもくてき</rt></ruby>を<ruby><rb>遂行</rb><rt>すいこう</rt></ruby>する<ruby><rb>最小</rb><rt>さいしょう</rt></ruby>の<ruby><rb>作業区分</rb><rt>さぎょうくぶん</rt></ruby>を<ruby><rb>意味</rb><rt>いみ</rt></ruby>している。",
+      "<ruby><rb>仕事</rb><rt>しごと</rt></ruby>の<ruby><rb>区分</rb><rt>くぶん</rt></ruby>における<ruby><rb>要素動作</rb><rt>ようそどうさ</rt></ruby>は、サーブリッグまたは<ruby><rb>動素</rb><rt>どうそ</rt></ruby>とも<ruby><rb>呼</rb><rt>よ</rt></ruby>ばれる。",
+      "スイッチ<ruby><rb>組立</rb><rt>くみたて</rt></ruby>の<ruby><rb>例</rb><rt>れい</rt></ruby>で、スイッチの<ruby><rb>部品</rb><rt>ぶひん</rt></ruby>を<ruby><rb>基板</rb><rt>きばん</rt></ruby>にはめる、ネジを<ruby><rb>締</rb><rt>し</rt></ruby>める、はんだ<ruby><rb>付</rb><rt>つ</rt></ruby>けをするなどは、<ruby><rb>要素作業</rb><rt>ようそさぎょう</rt></ruby>に<ruby><rb>区分</rb><rt>くぶん</rt></ruby>される。"
+    ],
+    expJp: "<ruby><rb>作業管理</rb><rt>さぎょうかんり</rt></ruby>の<ruby><rb>基礎的技術</rb><rt>きそてきぎじゅつ</rt></ruby>は<ruby><rb>方法研究</rb><rt>ほうほうけんきゅう</rt></ruby>と<ruby><rb>作業測定</rb><rt>さぎょうそくてい</rt></ruby>（<ruby><rb>時間研究</rb><rt>じかんけんきゅう</rt></ruby>・ワークサンプリングなど）から<ruby><rb>成</rb><rt>な</rt></ruby>る。",
+    expVi: "Kỹ thuật cơ bản của quản lý thao tác gồm cả nghiên cứu phương pháp và đo lường thao tác, không chỉ riêng nghiên cứu thời gian."
+  },
+  {
+    q: "<ruby><rb>時間研究</rb><rt>じかんけんきゅう</rt></ruby>に<ruby><rb>関</rb><rt>かん</rt></ruby>する<ruby><rb>記述</rb><rt>きじゅつ</rt></ruby>として<ruby><rb>適切</rb><rt>てきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。なお、DMは、Decimal Minuteである。",
+    options: [
+      "ストップウォッチ<ruby><rb>法</rb><rt>ほう</rt></ruby>の<ruby><rb>測定単位</rb><rt>そくていたんい</rt></ruby>として、<ruby><rb>秒単位</rb><rt>びょうたんい</rt></ruby>とDM<ruby><rb>単位</rb><rt>たんい</rt></ruby>があり、DM<ruby><rb>単位</rb><rt>たんい</rt></ruby>は<ruby><rb>秒単位</rb><rt>びょうたんい</rt></ruby>より<ruby><rb>計算</rb><rt>けいさん</rt></ruby>が<ruby><rb>複雑</rb><rt>ふくざつ</rt></ruby>となる。",
+      "ストップウォッチ<ruby><rb>法</rb><rt>ほう</rt></ruby>の<ruby><rb>測定方法</rb><rt>そくていほうほう</rt></ruby>である<ruby><rb>継続法</rb><rt>けいぞくほう</rt></ruby>は、ステップごとにストップウォッチを0に<ruby><rb>戻</rb><rt>もど</rt></ruby>して、各ステップの<ruby><rb>時間</rb><rt>じかん</rt></ruby>を<ruby><rb>直接求</rb><rt>ちょくせつもと</rt></ruby>める<ruby><rb>方法</rb><rt>ほうほう</rt></ruby>である。",
+      "<ruby><rb>観測</rb><rt>かんそく</rt></ruby>した<ruby><rb>作業</rb><rt>さぎょう</rt></ruby>が、<ruby><rb>標準的</rb><rt>ひょうじゅんてき</rt></ruby>な<ruby><rb>作業</rb><rt>さぎょう</rt></ruby>ペースより<ruby><rb>速</rb><rt>はや</rt></ruby>い<ruby><rb>場合</rb><rt>ばあい</rt></ruby>は、レイティング<ruby><rb>係数</rb><rt>けいすう</rt></ruby>は、100よりも<ruby><rb>小</rb><rt>ちい</rt></ruby>さな<ruby><rb>値</rb><rt>あたい</rt></ruby>となる。",
+      "<ruby><rb>時間研究</rb><rt>じかんけんきゅう</rt></ruby>による<ruby><rb>改善</rb><rt>かいぜん</rt></ruby>において、バラツキが<ruby><rb>大</rb><rt>おお</rt></ruby>きい<ruby><rb>要素作業</rb><rt>ようそさぎょう</rt></ruby>に<ruby><rb>着目</rb><rt>ちゃくもく</rt></ruby>し、なぜバラツキが<ruby><rb>大</rb><rt>おお</rt></ruby>きいのかを<ruby><rb>検討</rb><rt>けんとう</rt></ruby>するには<ruby><rb>動作分析</rb><rt>どうさぶんせき</rt></ruby>を<ruby><rb>行</rb><rt>おこな</rt></ruby>うと<ruby><rb>効果的</rb><rt>こうかてき</rt></ruby>である。"
+    ],
+    expJp: "バラツキの<ruby><rb>原因</rb><rt>げんいん</rt></ruby>を<ruby><rb>把握</rb><rt>はあく</rt></ruby>して<ruby><rb>改善</rb><rt>かいぜん</rt></ruby>するには<ruby><rb>動作分析</rb><rt>どうさぶんせき</rt></ruby>が<ruby><rb>有効</rb><rt>ゆうこう</rt></ruby>。",
+    expVi: "Phân tích thao tác giúp làm rõ nguyên nhân biến động của các yếu tố công việc."
+  },
+  {
+    q: "<ruby><rb>連合作業分析</rb><rt>れんごうさぎょうぶんせき</rt></ruby>に<ruby><rb>関</rb><rt>かん</rt></ruby>する<ruby><rb>記述</rb><rt>きじゅつ</rt></ruby>として<ruby><rb>不適切</rb><rt>ふてきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "<ruby><rb>複数</rb><rt>ふくすう</rt></ruby>の<ruby><rb>作業者</rb><rt>さぎょうしゃ</rt></ruby>のうち、ある<ruby><rb>特定</rb><rt>とくてい</rt></ruby>の<ruby><rb>作業者</rb><rt>さぎょうしゃ</rt></ruby>に<ruby><rb>負荷</rb><rt>ふか</rt></ruby>がかかっているため、<ruby><rb>改善</rb><rt>かいぜん</rt></ruby>を<ruby><rb>目的</rb><rt>もくてき</rt></ruby>として<ruby><rb>分析</rb><rt>ぶんせき</rt></ruby>する。",
+      "<ruby><rb>複数台</rb><rt>ふくすうだい</rt></ruby>ある<ruby><rb>加工設備</rb><rt>かこうせつび</rt></ruby>のレイアウトについて、<ruby><rb>改善</rb><rt>かいぜん</rt></ruby>の<ruby><rb>方向性</rb><rt>ほうこうせい</rt></ruby>を<ruby><rb>見出</rb><rt>みいだ</rt></ruby>すため<ruby><rb>分析</rb><rt>ぶんせき</rt></ruby>する。",
+      "<ruby><rb>複数</rb><rt>ふくすう</rt></ruby>の<ruby><rb>作業者</rb><rt>さぎょうしゃ</rt></ruby>が<ruby><rb>協働</rb><rt>きょうどう</rt></ruby>して<ruby><rb>行</rb><rt>おこな</rt></ruby>っている<ruby><rb>準備段取</rb><rt>じゅんびだんど</rt></ruby>り<ruby><rb>作業</rb><rt>さぎょう</rt></ruby>の<ruby><rb>手順</rb><rt>てじゅん</rt></ruby>の<ruby><rb>改善</rb><rt>かいぜん</rt></ruby>のために<ruby><rb>分析</rb><rt>ぶんせき</rt></ruby>する。",
+      "2<ruby><rb>人</rb><rt>にん</rt></ruby>で<ruby><rb>共同作業</rb><rt>きょうどうさぎょう</rt></ruby>を<ruby><rb>行</rb><rt>おこな</rt></ruby>っている<ruby><rb>工程</rb><rt>こうてい</rt></ruby>において、<ruby><rb>仕掛量</rb><rt>しかかりりょう</rt></ruby>の<ruby><rb>適切性</rb><rt>てきせつせい</rt></ruby>を<ruby><rb>見</rb><rt>み</rt></ruby>るために<ruby><rb>分析</rb><rt>ぶんせき</rt></ruby>する。"
+    ],
+    expJp: "<ruby><rb>連合作業分析</rb><rt>れんごうさぎょうぶんせき</rt></ruby>は<ruby><rb>作業者</rb><rt>さぎょうしゃ</rt></ruby>と<ruby><rb>機械</rb><rt>きかい</rt></ruby>・<ruby><rb>仲間</rb><rt>なかま</rt></ruby>の<ruby><rb>稼働</rb><rt>かどう</rt></ruby>・<ruby><rb>手待</rb><rt>ても</rt></ruby>ちの<ruby><rb>関係</rb><rt>かんけい</rt></ruby>を<ruby><rb>調</rb><rt>しら</rt></ruby>べるもので、<ruby><rb>仕掛量</rb><rt>しかかりりょう</rt></ruby>の<ruby><rb>適切性</rb><rt>てきせつせい</rt></ruby>の<ruby><rb>主目的</rb><rt>しゅもくてき</rt></ruby>ではない。",
+    expVi: "Phân tích liên hợp đánh giá quan hệ làm việc/chờ đợi giữa người và máy/nhóm, không phải mục đích chính để đánh giá lượng bán thành phẩm."
+  },
+  {
+    q: "<ruby><rb>作業改善</rb><rt>さぎょうかいぜん</rt></ruby>の<ruby><rb>進</rb><rt>すす</rt></ruby>め<ruby><rb>方</rb><rt>かた</rt></ruby>に<ruby><rb>関</rb><rt>かん</rt></ruby>する<ruby><rb>記述</rb><rt>きじゅつ</rt></ruby>として<ruby><rb>適切</rb><rt>てきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "<ruby><rb>合理化</rb><rt>ごうりか</rt></ruby>の<ruby><rb>原則</rb><rt>げんそく</rt></ruby>とは、<ruby><rb>標準化</rb><rt>ひょうじゅんか</rt></ruby>、<ruby><rb>単純化</rb><rt>たんじゅんか</rt></ruby>、<ruby><rb>専門化</rb><rt>せんもんか</rt></ruby>の<ruby><rb>総称</rb><rt>そうしょう</rt></ruby>であり、<ruby><rb>企業活動</rb><rt>きぎょうかつどう</rt></ruby>を<ruby><rb>効率的</rb><rt>こうりつてき</rt></ruby>に<ruby><rb>行</rb><rt>おこな</rt></ruby>うための<ruby><rb>考</rb><rt>かんが</rt></ruby>え<ruby><rb>方</rb><rt>かた</rt></ruby>を<ruby><rb>意味</rb><rt>いみ</rt></ruby>している。",
+      "<ruby><rb>動作経済</rb><rt>どうさけいざい</rt></ruby>の<ruby><rb>原則</rb><rt>げんそく</rt></ruby>は、<ruby><rb>必要</rb><rt>ひつよう</rt></ruby>な<ruby><rb>動作</rb><rt>どうさ</rt></ruby>に<ruby><rb>関</rb><rt>かん</rt></ruby>する<ruby><rb>原則</rb><rt>げんそく</rt></ruby>、<ruby><rb>不必要</rb><rt>ふひつよう</rt></ruby>な<ruby><rb>動作</rb><rt>どうさ</rt></ruby>に<ruby><rb>関</rb><rt>かん</rt></ruby>する<ruby><rb>原則</rb><rt>げんそく</rt></ruby>、<ruby><rb>必要性</rb><rt>ひつようせい</rt></ruby>が<ruby><rb>不明</rb><rt>ふめい</rt></ruby>な<ruby><rb>動作</rb><rt>どうさ</rt></ruby>に<ruby><rb>関</rb><rt>かん</rt></ruby>する<ruby><rb>原則</rb><rt>げんそく</rt></ruby>の3つに<ruby><rb>分類整理</rb><rt>ぶんるいせいり</rt></ruby>されている。",
+      "<ruby><rb>作業</rb><rt>さぎょう</rt></ruby>の<ruby><rb>改善</rb><rt>かいぜん</rt></ruby>では、<ruby><rb>作業順序</rb><rt>さぎょうじゅんじょ</rt></ruby>を<ruby><rb>入</rb><rt>い</rt></ruby>れ<ruby><rb>替</rb><rt>か</rt></ruby>えてしまうような<ruby><rb>方策</rb><rt>ほうさく</rt></ruby>は<ruby><rb>好</rb><rt>この</rt></ruby>ましくない。",
+      "5W1HにおけるHは、<ruby><rb>改善方策</rb><rt>かいぜんほうさく</rt></ruby>の<ruby><rb>水平展開</rb><rt>すいへいてんかい</rt></ruby>、horizontal expansionのHである。"
+    ],
+    expJp: "<ruby><rb>合理化</rb><rt>ごうりか</rt></ruby>の3S（<ruby><rb>標準化</rb><rt>ひょうじゅんか</rt></ruby>・<ruby><rb>単純化</rb><rt>たんじゅんか</rt></ruby>・<ruby><rb>専門化</rb><rt>せんもんか</rt></ruby>）は<ruby><rb>企業活動</rb><rt>きぎょうかつどう</rt></ruby>を<ruby><rb>効率的</rb><rt>こうりつてき</rt></ruby>に<ruby><rb>進</rb><rt>すす</rt></ruby>める<ruby><rb>基本原則</rb><rt>きほんげんそく</rt></ruby>。",
+    expVi: "Nguyên tắc hợp lý hóa gồm tiêu chuẩn hóa, đơn giản hóa và chuyên môn hóa."
+  },
+  {
+    q: "<ruby><rb>作業改善</rb><rt>さぎょうかいぜん</rt></ruby>の<ruby><rb>進</rb><rt>すす</rt></ruby>め<ruby><rb>方</rb><rt>かた</rt></ruby>に<ruby><rb>関</rb><rt>かん</rt></ruby>する<ruby><rb>記述</rb><rt>きじゅつ</rt></ruby>として<ruby><rb>不適切</rb><rt>ふてきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "<ruby><rb>工具</rb><rt>こうぐ</rt></ruby>の<ruby><rb>取</rb><rt>と</rt></ruby>り<ruby><rb>違</rb><rt>ちが</rt></ruby>えを<ruby><rb>防</rb><rt>ふせ</rt></ruby>ぐため、<ruby><rb>工具</rb><rt>こうぐ</rt></ruby>の<ruby><rb>置</rb><rt>お</rt></ruby>き<ruby><rb>場</rb><rt>ば</rt></ruby>を<ruby><rb>使用順</rb><rt>しようじゅん</rt></ruby>に<ruby><rb>決</rb><rt>き</rt></ruby>め、<ruby><rb>作業</rb><rt>さぎょう</rt></ruby>の<ruby><rb>方向</rb><rt>ほうこう</rt></ruby>に<ruby><rb>合</rb><rt>あ</rt></ruby>わせて<ruby><rb>工具置</rb><rt>こうぐお</rt></ruby>き<ruby><rb>場</rb><rt>ば</rt></ruby>を<ruby><rb>作成</rb><rt>さくせい</rt></ruby>する。",
+      "<ruby><rb>目視検査</rb><rt>もくしけんさ</rt></ruby>ミスを<ruby><rb>防</rb><rt>ふせ</rt></ruby>ぐため、<ruby><rb>検査工程</rb><rt>けんさこうてい</rt></ruby>の<ruby><rb>照度基準</rb><rt>しょうどきじゅん</rt></ruby>を<ruby><rb>決</rb><rt>き</rt></ruby>め、どの<ruby><rb>方向</rb><rt>ほうこう</rt></ruby>からも<ruby><rb>見</rb><rt>み</rt></ruby>え<ruby><rb>易</rb><rt>やす</rt></ruby>いよう<ruby><rb>照明設備</rb><rt>しょうめいせつび</rt></ruby>を<ruby><rb>設置</rb><rt>せっち</rt></ruby>する。",
+      "<ruby><rb>組立工程</rb><rt>くみたてこうてい</rt></ruby>の<ruby><rb>作業効率向上</rb><rt>さぎょうこうりつこうじょう</rt></ruby>のため、ECRSの<ruby><rb>原則</rb><rt>げんそく</rt></ruby>に<ruby><rb>基</rb><rt>もと</rt></ruby>づいて、<ruby><rb>時間</rb><rt>じかん</rt></ruby>のかかる<ruby><rb>取付後</rb><rt>とりつけご</rt></ruby>の<ruby><rb>部品</rb><rt>ぶひん</rt></ruby>チェックは<ruby><rb>熟練作業者</rb><rt>じゅくれんさぎょうしゃ</rt></ruby>の<ruby><rb>場合</rb><rt>ばあい</rt></ruby>に<ruby><rb>限</rb><rt>かぎ</rt></ruby>り<ruby><rb>省略</rb><rt>しょうりゃく</rt></ruby>する。",
+      "<ruby><rb>作業性</rb><rt>さぎょうせい</rt></ruby>の<ruby><rb>向上</rb><rt>こうじょう</rt></ruby>のため、<ruby><rb>部品箱</rb><rt>ぶひんばこ</rt></ruby>の<ruby><rb>位置</rb><rt>いち</rt></ruby>を<ruby><rb>作業者</rb><rt>さぎょうしゃ</rt></ruby>の<ruby><rb>目線</rb><rt>めせん</rt></ruby>より<ruby><rb>低</rb><rt>ひく</rt></ruby>い<ruby><rb>位置</rb><rt>いち</rt></ruby>に<ruby><rb>設置</rb><rt>せっち</rt></ruby>し、<ruby><rb>身長</rb><rt>しんちょう</rt></ruby>や<ruby><rb>年齢</rb><rt>ねんれい</rt></ruby>を<ruby><rb>考慮</rb><rt>こうりょ</rt></ruby>し<ruby><rb>作業者</rb><rt>さぎょうしゃ</rt></ruby>ごとに<ruby><rb>作業台</rb><rt>さぎょうだい</rt></ruby>を<ruby><rb>調整</rb><rt>ちょうせい</rt></ruby>する。"
+    ],
+    expJp: "<ruby><rb>品質確認</rb><rt>ひんしつかくにん</rt></ruby>のチェックを<ruby><rb>熟練者</rb><rt>じゅくれんしゃ</rt></ruby>だからといって<ruby><rb>省略</rb><rt>しょうりゃく</rt></ruby>することは<ruby><rb>品質保証</rb><rt>ひんしつほしょう</rt></ruby>の<ruby><rb>観点</rb><rt>かんてん</rt></ruby>から<ruby><rb>不適切</rb><rt>ふてきせつ</rt></ruby>。",
+    expVi: "Không nên bỏ qua bước kiểm tra lắp ráp chỉ vì là thợ lành nghề."
+  },
+  {
+    q: "5S<ruby><rb>活動</rb><rt>かつどう</rt></ruby>に<ruby><rb>関</rb><rt>かん</rt></ruby>する<ruby><rb>記述</rb><rt>きじゅつ</rt></ruby>として<ruby><rb>最</rb><rt>もっと</rt></ruby>も<ruby><rb>不適切</rb><rt>ふてきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "トラブルでラインが<ruby><rb>停止</rb><rt>ていし</rt></ruby>したので、ラインが<ruby><rb>再起動</rb><rt>さいきどう</rt></ruby>するまで<ruby><rb>作業者</rb><rt>さぎょうしゃ</rt></ruby>は<ruby><rb>作業</rb><rt>さぎょう</rt></ruby>エリアの<ruby><rb>清掃</rb><rt>せいそう</rt></ruby>を<ruby><rb>行</rb><rt>おこな</rt></ruby>う<ruby><rb>行動</rb><rt>こうどう</rt></ruby>が<ruby><rb>見</rb><rt>み</rt></ruby>られる。",
+      "<ruby><rb>部品棚</rb><rt>ぶひんだな</rt></ruby>の<ruby><rb>位置</rb><rt>いち</rt></ruby>が<ruby><rb>遠</rb><rt>とお</rt></ruby>いので、<ruby><rb>作業域</rb><rt>さぎょういき</rt></ruby>に<ruby><rb>隣接</rb><rt>りんせつ</rt></ruby>した<ruby><rb>通路</rb><rt>つうろ</rt></ruby>上に<ruby><rb>部品箱</rb><rt>ぶひんばこ</rt></ruby>を<ruby><rb>定置</rb><rt>ていち</rt></ruby>する<ruby><rb>改善</rb><rt>かいぜん</rt></ruby>によって<ruby><rb>作業性</rb><rt>さぎょうせい</rt></ruby>の<ruby><rb>向上</rb><rt>こうじょう</rt></ruby>を<ruby><rb>図</rb><rt>はか</rt></ruby>る。",
+      "<ruby><rb>建屋</rb><rt>たてや</rt></ruby>のすべての<ruby><rb>出入口</rb><rt>でいりぐち</rt></ruby>に<ruby><rb>足拭</rb><rt>あしふ</rt></ruby>き<ruby><rb>用</rb><rt>よう</rt></ruby>マットを<ruby><rb>設置</rb><rt>せっち</rt></ruby>し、<ruby><rb>埃</rb><rt>ほこり</rt></ruby>などの<ruby><rb>持</rb><rt>も</rt></ruby>ち<ruby><rb>込</rb><rt>こ</rt></ruby>み<ruby><rb>防止</rb><rt>ぼうし</rt></ruby>を<ruby><rb>図</rb><rt>はか</rt></ruby>る。",
+      "<ruby><rb>作業場</rb><rt>さぎょうじょう</rt></ruby>に<ruby><rb>清掃担当区域</rb><rt>せいそうたんとうくいき</rt></ruby>を<ruby><rb>新</rb><rt>あたら</rt></ruby>しく<ruby><rb>設定</rb><rt>せってい</rt></ruby>し、<ruby><rb>清掃担当</rb><rt>せいそうたんとう</rt></ruby>マップを<ruby><rb>掲示</rb><rt>けいじ</rt></ruby>する。"
+    ],
+    expJp: "<ruby><rb>通路</rb><rt>つうろ</rt></ruby>上に<ruby><rb>部品箱</rb><rt>ぶひんばこ</rt></ruby>を<ruby><rb>定置</rb><rt>ていち</rt></ruby>することは<ruby><rb>安全</rb><rt>あんぜん</rt></ruby>・<ruby><rb>動線</rb><rt>どうせん</rt></ruby>の<ruby><rb>観点</rb><rt>かんてん</rt></ruby>から<ruby><rb>不適切</rb><rt>ふてきせつ</rt></ruby>。",
+    expVi: "Đặt cố định thùng linh kiện trên lối đi gây cản trở an toàn và luồng di chuyển."
+  },
+  {
+    q: "<ruby><rb>工程管理</rb><rt>こうていかんり</rt></ruby>における<ruby><rb>生産統制</rb><rt>せいさんとうせい</rt></ruby>の<ruby><rb>活動</rb><rt>かつどう</rt></ruby>に<ruby><rb>関</rb><rt>かん</rt></ruby>する<ruby><rb>項目</rb><rt>こうもく</rt></ruby>として<ruby><rb>不適切</rb><rt>ふてきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "<ruby><rb>作業進度</rb><rt>さぎょうしんど</rt></ruby>の<ruby><rb>調整</rb><rt>ちょうせい</rt></ruby>を<ruby><rb>行</rb><rt>おこな</rt></ruby>うこと。",
+      "<ruby><rb>標準時間</rb><rt>ひょうじゅんじかん</rt></ruby>を<ruby><rb>設定</rb><rt>せってい</rt></ruby>すること。",
+      "<ruby><rb>現品</rb><rt>げんぴん</rt></ruby>の<ruby><rb>管理</rb><rt>かんり</rt></ruby>をすること。",
+      "<ruby><rb>現場</rb><rt>げんば</rt></ruby>における<ruby><rb>作業着手前</rb><rt>さぎょうちゃくしゅまえ</rt></ruby>の<ruby><rb>準備</rb><rt>じゅんび</rt></ruby>を<ruby><rb>行</rb><rt>おこな</rt></ruby>うこと。"
+    ],
+    expJp: "<ruby><rb>標準時間</rb><rt>ひょうじゅんじかん</rt></ruby>の<ruby><rb>設定</rb><rt>せってい</rt></ruby>は<ruby><rb>作業管理</rb><rt>さぎょうかんり</rt></ruby>・<ruby><rb>計画</rb><rt>けいかく</rt></ruby><ruby><rb>側</rb><rt>がわ</rt></ruby>の<ruby><rb>業務</rb><rt>ぎょうむ</rt></ruby>。",
+    expVi: "Thiết lập thời gian chuẩn thuộc quản lý thao tác/lập kế hoạch, không phải hoạt động điều độ sản xuất trực tiếp."
+  },
+  {
+    q: "<ruby><rb>受注生産</rb><rt>じゅちゅうせいさん</rt></ruby>と<ruby><rb>見込生産</rb><rt>みこみせいさん</rt></ruby>に<ruby><rb>関</rb><rt>かん</rt></ruby>する<ruby><rb>生産形態</rb><rt>せいさんけいたい</rt></ruby>の<ruby><rb>分類</rb><rt>ぶんるい</rt></ruby>の<ruby><rb>説明</rb><rt>せつめい</rt></ruby>として<ruby><rb>不適切</rb><rt>ふてきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "<ruby><rb>受注生産</rb><rt>じゅちゅうせいさん</rt></ruby>とは、<ruby><rb>特定</rb><rt>とくてい</rt></ruby>の<ruby><rb>顧客</rb><rt>こきゃく</rt></ruby>が<ruby><rb>定</rb><rt>さだ</rt></ruby>めた<ruby><rb>仕様</rb><rt>しよう</rt></ruby>の<ruby><rb>製品</rb><rt>せいひん</rt></ruby>を<ruby><rb>生産者</rb><rt>せいさんしゃ</rt></ruby>が<ruby><rb>生産</rb><rt>せいさん</rt></ruby>する<ruby><rb>形態</rb><rt>けいたい</rt></ruby>である。",
+      "<ruby><rb>特種部品</rb><rt>とくしゅぶひん</rt></ruby>の<ruby><rb>外注業者</rb><rt>がいちゅうぎょうしゃ</rt></ruby>と、<ruby><rb>最終組立</rb><rt>さいしゅうくみたて</rt></ruby>メーカーとの<ruby><rb>企業間取引</rb><rt>きぎょうかんとりひき</rt></ruby>でよくみられるのは<ruby><rb>受注生産</rb><rt>じゅちゅうせいさん</rt></ruby>の<ruby><rb>形態</rb><rt>けいたい</rt></ruby>である。",
+      "<ruby><rb>受注生産</rb><rt>じゅちゅうせいさん</rt></ruby>は、<ruby><rb>顧客毎</rb><rt>こきゃくごと</rt></ruby>に<ruby><rb>製品仕様</rb><rt>せいひんしよう</rt></ruby>が<ruby><rb>明確</rb><rt>めいかく</rt></ruby>であり、<ruby><rb>生産</rb><rt>せいさん</rt></ruby>の<ruby><rb>基本的</rb><rt>きほんてき</rt></ruby>な<ruby><rb>事項</rb><rt>じこう</rt></ruby>があらかじめ<ruby><rb>関連付</rb><rt>かんれんづ</rt></ruby>けられるために、<ruby><rb>一般</rb><rt>いっぱん</rt></ruby>に<ruby><rb>安定的</rb><rt>あんていてき</rt></ruby>な<ruby><rb>生産計画</rb><rt>せいさんけいかく</rt></ruby>が<ruby><rb>立</rb><rt>た</rt></ruby>てやすい。",
+      "<ruby><rb>見込生産</rb><rt>みこみせいさん</rt></ruby>とは、<ruby><rb>生産者</rb><rt>せいさんしゃ</rt></ruby>が<ruby><rb>市場</rb><rt>しじょう</rt></ruby>の<ruby><rb>需要</rb><rt>じゅよう</rt></ruby>を<ruby><rb>見越</rb><rt>みこ</rt></ruby>して<ruby><rb>企画</rb><rt>きかく</rt></ruby>・<ruby><rb>設計</rb><rt>せっけい</rt></ruby>した<ruby><rb>製品</rb><rt>せいひん</rt></ruby>を、<ruby><rb>受注前</rb><rt>じゅちゅうまえ</rt></ruby>に<ruby><rb>計画的</rb><rt>けいかくてき</rt></ruby>に<ruby><rb>生産</rb><rt>せいさん</rt></ruby>し、<ruby><rb>在庫品</rb><rt>ざいこひん</rt></ruby>として<ruby><rb>備</rb><rt>そな</rt></ruby>えておき、<ruby><rb>注文</rb><rt>ちゅうもん</rt></ruby>に<ruby><rb>応</rb><rt>おう</rt></ruby>じて<ruby><rb>出荷</rb><rt>しゅっか</rt></ruby>する<ruby><rb>形態</rb><rt>けいたい</rt></ruby>である。"
+    ],
+    expJp: "<ruby><rb>受注生産</rb><rt>じゅちゅうせいさん</rt></ruby>は<ruby><rb>注文変動</rb><rt>ちゅうもんへんどう</rt></ruby>の<ruby><rb>影響</rb><rt>えいきょう</rt></ruby>を<ruby><rb>受</rb><rt>う</rt></ruby>けやすく、<ruby><rb>安定的</rb><rt>あんていてき</rt></ruby>な<ruby><rb>生産計画</rb><rt>せいさんけいかく</rt></ruby>が<ruby><rb>立</rb><rt>た</rt></ruby>てやすいのは<ruby><rb>見込生産</rb><rt>みこみせいさん</rt></ruby>。",
+    expVi: "Sản xuất theo đơn hàng chịu biến động đơn hàng, khó lập kế hoạch ổn định hơn sản xuất dự báo."
+  },
+  {
+    q: "<ruby><rb>多種少量生産</rb><rt>たしゅしょうりょうせいさん</rt></ruby>に<ruby><rb>該当</rb><rt>がいとう</rt></ruby>する<ruby><rb>記述</rb><rt>きじゅつ</rt></ruby>として<ruby><rb>最</rb><rt>もっと</rt></ruby>も<ruby><rb>適切</rb><rt>てきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "<ruby><rb>見込生産</rb><rt>みこみせいさん</rt></ruby>による<ruby><rb>計画的</rb><rt>けいかくてき</rt></ruby>な<ruby><rb>生産</rb><rt>せいさん</rt></ruby>で、<ruby><rb>高</rb><rt>たか</rt></ruby>い<ruby><rb>操業度</rb><rt>そうぎょうど</rt></ruby>を<ruby><rb>維持</rb><rt>いじ</rt></ruby>することが<ruby><rb>前提</rb><rt>ぜんてい</rt></ruby>となる。",
+      "<ruby><rb>品種</rb><rt>ひんしゅ</rt></ruby>ごとに<ruby><rb>生産量</rb><rt>せいさんりょう</rt></ruby>をまとめて<ruby><rb>複数</rb><rt>ふくすう</rt></ruby>の<ruby><rb>製品</rb><rt>せいひん</rt></ruby>を<ruby><rb>交互</rb><rt>こうご</rt></ruby>に<ruby><rb>生産</rb><rt>せいさん</rt></ruby>する<ruby><rb>形態</rb><rt>けいたい</rt></ruby>になる。",
+      "<ruby><rb>同一</rb><rt>どういつ</rt></ruby>の<ruby><rb>製品</rb><rt>せいひん</rt></ruby>を<ruby><rb>一定期間</rb><rt>いっていきかん</rt></ruby><ruby><rb>続</rb><rt>つづ</rt></ruby>けて<ruby><rb>生産</rb><rt>せいさん</rt></ruby>する<ruby><rb>形態</rb><rt>けいたい</rt></ruby>となる。",
+      "<ruby><rb>材料</rb><rt>ざいりょう</rt></ruby>や<ruby><rb>部品</rb><rt>ぶひん</rt></ruby>から<ruby><rb>製品</rb><rt>せいひん</rt></ruby>を<ruby><rb>生産</rb><rt>せいさん</rt></ruby>する<ruby><rb>手順</rb><rt>てじゅん</rt></ruby>が<ruby><rb>多様</rb><rt>たよう</rt></ruby>になるため、<ruby><rb>生産工程</rb><rt>せいさんこうてい</rt></ruby>の<ruby><rb>流</rb><rt>なが</rt></ruby>れがそれぞれの<ruby><rb>製品</rb><rt>せいひん</rt></ruby>について<ruby><rb>異</rb><rt>こと</rt></ruby>なる<ruby><rb>生産形態</rb><rt>せいさんけいたい</rt></ruby>になる。"
+    ],
+    expJp: "<ruby><rb>多種少量生産</rb><rt>たしゅしょうりょうせいさん</rt></ruby>では<ruby><rb>製品</rb><rt>せいひん</rt></ruby>ごとに<ruby><rb>工程</rb><rt>こうてい</rt></ruby>や<ruby><rb>手順</rb><rt>てじゅん</rt></ruby>が<ruby><rb>異</rb><rt>こと</rt></ruby>なりやすい。",
+    expVi: "Sản xuất đa chủng loại ít số lượng thường có luồng công đoạn khác nhau theo từng sản phẩm."
+  },
+  {
+    q: "<ruby><rb>日程計画</rb><rt>にっていけいかく</rt></ruby>における、<ruby><rb>日程計画</rb><rt>にっていけいかく</rt></ruby>の<ruby><rb>表</rb><rt>あらわ</rt></ruby>し<ruby><rb>方</rb><rt>かた</rt></ruby>、<ruby><rb>計画</rb><rt>けいかく</rt></ruby>の<ruby><rb>基本的</rb><rt>きほんてき</rt></ruby>な<ruby><rb>立</rb><rt>た</rt></ruby>て<ruby><rb>方</rb><rt>かた</rt></ruby>、<ruby><rb>日程計画</rb><rt>にっていけいかく</rt></ruby>の<ruby><rb>技法</rb><rt>ぎほう</rt></ruby>に<ruby><rb>関</rb><rt>かん</rt></ruby>する<ruby><rb>説明</rb><rt>せつめい</rt></ruby>と、<ruby><rb>該当</rb><rt>がいとう</rt></ruby>する<ruby><rb>項目名</rb><rt>こうもくめい</rt></ruby>との<ruby><rb>組合</rb><rt>くみあ</rt></ruby>せとして<ruby><rb>適切</rb><rt>てきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    sub: "<table><thead><tr><th><ruby><rb>番号</rb><rt>ばんごう</rt></ruby></th><th><ruby><rb>説明</rb><rt>せつめい</rt></ruby></th></tr></thead><tbody><tr><td>1</td><td>マスタースケジュールとも<ruby><rb>呼</rb><rt>よ</rt></ruby>ばれ、<ruby><rb>日程計画</rb><rt>にっていけいかく</rt></ruby>の<ruby><rb>基礎</rb><rt>きそ</rt></ruby>となる<ruby><rb>標準的</rb><rt>ひょうじゅんてき</rt></ruby>な<ruby><rb>日程</rb><rt>にってい</rt></ruby>のこと。</td></tr><tr><td>2</td><td><ruby><rb>完成予定日</rb><rt>かんせいよていび</rt></ruby>(<ruby><rb>納期</rb><rt>のうき</rt></ruby>)を<ruby><rb>基準</rb><rt>きじゅん</rt></ruby>にしてスケジュールを<ruby><rb>作成</rb><rt>さくせい</rt></ruby>する<ruby><rb>方法</rb><rt>ほうほう</rt></ruby>。</td></tr><tr><td>3</td><td>ある<ruby><rb>作業</rb><rt>さぎょう</rt></ruby>ステーションにおいて、1つの<ruby><rb>仕事</rb><rt>しごと</rt></ruby>が<ruby><rb>終了</rb><rt>しゅうりょう</rt></ruby>した<ruby><rb>後</rb><rt>あと</rt></ruby>に、<ruby><rb>加工待</rb><rt>かこうま</rt></ruby>ちにある<ruby><rb>仕事群</rb><rt>しごとぐん</rt></ruby>の<ruby><rb>中</rb><rt>なか</rt></ruby>から<ruby><rb>次</rb><rt>つぎ</rt></ruby>の<ruby><rb>仕事</rb><rt>しごと</rt></ruby>を<ruby><rb>選</rb><rt>えら</rt></ruby>んで<ruby><rb>決定</rb><rt>けってい</rt></ruby>していく<ruby><rb>方法</rb><rt>ほうほう</rt></ruby>。</td></tr></tbody></table>",
+    options: [
+      "1. <ruby><rb>手配番数</rb><rt>てはいばんすう</rt></ruby> / 2. バックワード<ruby><rb>法</rb><rt>ほう</rt></ruby> / 3. <ruby><rb>順序</rb><rt>じゅんじょ</rt></ruby>づけ<ruby><rb>法</rb><rt>ほう</rt></ruby>",
+      "1. <ruby><rb>基準日程</rb><rt>きじゅんにってい</rt></ruby> / 2. フォワード<ruby><rb>法</rb><rt>ほう</rt></ruby> / 3. <ruby><rb>順序</rb><rt>じゅんじょ</rt></ruby>づけ<ruby><rb>法</rb><rt>ほう</rt></ruby>",
+      "1. <ruby><rb>基準日程</rb><rt>きじゅんにってい</rt></ruby> / 2. バックワード<ruby><rb>法</rb><rt>ほう</rt></ruby> / 3. ディスパッチング<ruby><rb>法</rb><rt>ほう</rt></ruby>",
+      "1. <ruby><rb>手配番数</rb><rt>てはいばんすう</rt></ruby> / 2. フォワード<ruby><rb>法</rb><rt>ほう</rt></ruby> / 3. ディスパッチング<ruby><rb>法</rb><rt>ほう</rt></ruby>"
+    ],
+    expJp: "1. <ruby><rb>基準日程</rb><rt>きじゅんにってい</rt></ruby>、2. バックワード<ruby><rb>法</rb><rt>ほう</rt></ruby>、3. ディスパッチング<ruby><rb>法</rb><rt>ほう</rt></ruby>。",
+    expVi: "1. Lịch chuẩn (基準日程), 2. Phương pháp lùi (Backward), 3. Phương pháp điều độ/ưu tiên (Dispatching)."
+  },
+  {
+    q: "<ruby><rb>生産統制</rb><rt>せいさんとうせい</rt></ruby>における<ruby><rb>管理業務</rb><rt>かんりぎょうむ</rt></ruby>に<ruby><rb>関</rb><rt>かん</rt></ruby>する<ruby><rb>記述</rb><rt>きじゅつ</rt></ruby>として<ruby><rb>適切</rb><rt>てきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "<ruby><rb>製作手配</rb><rt>せいさくてはい</rt></ruby>では、<ruby><rb>帳票</rb><rt>ちょうひょう</rt></ruby>や<ruby><rb>伝票</rb><rt>でんぴょう</rt></ruby>などを<ruby><rb>用</rb><rt>もち</rt></ruby>いて、<ruby><rb>管理部門</rb><rt>かんりぶもん</rt></ruby>から<ruby><rb>製造現場</rb><rt>せいぞうげんば</rt></ruby>における<ruby><rb>各担当部門</rb><rt>かくたんとうぶもん</rt></ruby>に<ruby><rb>対</rb><rt>たい</rt></ruby>して<ruby><rb>生産指示</rb><rt>せいさんしじ</rt></ruby>を<ruby><rb>行</rb><rt>おこな</rt></ruby>う。",
+      "<ruby><rb>進捗管理</rb><rt>しんちょくかんり</rt></ruby>では、<ruby><rb>小日程計画</rb><rt>しょうにっていけいかく</rt></ruby>の<ruby><rb>作業着手</rb><rt>さぎょうちゃくしゅ</rt></ruby>の<ruby><rb>統制</rb><rt>とうせい</rt></ruby>を<ruby><rb>行</rb><rt>おこな</rt></ruby>う。",
+      "<ruby><rb>工数計画</rb><rt>こうすうけいかく</rt></ruby>では、<ruby><rb>予測</rb><rt>よそく</rt></ruby>を<ruby><rb>超</rb><rt>こ</rt></ruby>えた<ruby><rb>仕事量</rb><rt>しごとりょう</rt></ruby>と<ruby><rb>生産能力</rb><rt>せいさんのうりょく</rt></ruby>とによる<ruby><rb>余力</rb><rt>よりょく</rt></ruby>を<ruby><rb>再配分</rb><rt>さいはいぶん</rt></ruby>して、<ruby><rb>納期</rb><rt>のうき</rt></ruby>を<ruby><rb>統制</rb><rt>とうせい</rt></ruby>する。",
+      "<ruby><rb>作業分配</rb><rt>さぎょうぶんぱい</rt></ruby>では、<ruby><rb>小日程計画</rb><rt>しょうにっていけいかく</rt></ruby>の<ruby><rb>納期</rb><rt>のうき</rt></ruby>の<ruby><rb>統制</rb><rt>とうせい</rt></ruby>を<ruby><rb>行</rb><rt>おこな</rt></ruby>う。"
+    ],
+    expJp: "<ruby><rb>製作手配</rb><rt>せいさくてはい</rt></ruby>は<ruby><rb>帳票</rb><rt>ちょうひょう</rt></ruby>・<ruby><rb>伝票</rb><rt>でんぴょう</rt></ruby>などで<ruby><rb>製造現場</rb><rt>せいぞうげんば</rt></ruby>へ<ruby><rb>生産指示</rb><rt>せいさんしじ</rt></ruby>を<ruby><rb>出</rb><rt>だ</rt></ruby>す<ruby><rb>業務</rb><rt>ぎょうむ</rt></ruby>。",
+    expVi: "Điều phối sản xuất phát lệnh sản xuất từ bộ phận quản lý xuống hiện trường qua chứng từ."
+  },
+  {
+    q: "<ruby><rb>現品管理</rb><rt>げんぴんかんり</rt></ruby>に<ruby><rb>関</rb><rt>かん</rt></ruby>する<ruby><rb>記述</rb><rt>きじゅつ</rt></ruby>として<ruby><rb>不適切</rb><rt>ふてきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "<ruby><rb>現品管理</rb><rt>げんぴんかんり</rt></ruby>を<ruby><rb>合理化</rb><rt>ごうりか</rt></ruby>するために、<ruby><rb>過剰</rb><rt>かじょう</rt></ruby>な<ruby><rb>現品自体</rb><rt>げんぴんじたい</rt></ruby>を<ruby><rb>低減</rb><rt>ていげん</rt></ruby>する<ruby><rb>努力</rb><rt>どりょく</rt></ruby>を<ruby><rb>常</rb><rt>つね</rt></ruby>に<ruby><rb>図</rb><rt>はか</rt></ruby>らなければならない。",
+      "<ruby><rb>現品</rb><rt>げんぴん</rt></ruby>の<ruby><rb>対象</rb><rt>たいしょう</rt></ruby>には、<ruby><rb>外注先</rb><rt>がいちゅうさき</rt></ruby>に<ruby><rb>支給</rb><rt>しきゅう</rt></ruby>している<ruby><rb>場合</rb><rt>ばあい</rt></ruby>の<ruby><rb>材料</rb><rt>ざいりょう</rt></ruby>・<ruby><rb>部品</rb><rt>ぶひん</rt></ruby>・<ruby><rb>金型</rb><rt>かながた</rt></ruby>・<ruby><rb>工具</rb><rt>こうぐ</rt></ruby>や、<ruby><rb>倉庫管理会社</rb><rt>そうこかんりがいしゃ</rt></ruby>などへ<ruby><rb>委託</rb><rt>いたく</rt></ruby>している<ruby><rb>自社</rb><rt>じしゃ</rt></ruby>の<ruby><rb>製品在庫</rb><rt>せいひんざいこ</rt></ruby>なども<ruby><rb>含</rb><rt>ふく</rt></ruby>まれる。",
+      "<ruby><rb>現品管理</rb><rt>げんぴんかんり</rt></ruby>では、<ruby><rb>現品</rb><rt>げんぴん</rt></ruby>の<ruby><rb>所在</rb><rt>しょざい</rt></ruby>と<ruby><rb>数量</rb><rt>すうりょう</rt></ruby>を<ruby><rb>常</rb><rt>つね</rt></ruby>に<ruby><rb>把握</rb><rt>はあく</rt></ruby>し、<ruby><rb>倉庫</rb><rt>そうこ</rt></ruby>での<ruby><rb>保管</rb><rt>ほかん</rt></ruby>、<ruby><rb>工場内</rb><rt>こうじょうない</rt></ruby>での<ruby><rb>運搬</rb><rt>うんぱん</rt></ruby>、<ruby><rb>製造現場内</rb><rt>せいぞうげんばない</rt></ruby>での<ruby><rb>停滞</rb><rt>ていたい</rt></ruby>の<ruby><rb>状態</rb><rt>じょうたい</rt></ruby>の<ruby><rb>管理</rb><rt>かんり</rt></ruby>を<ruby><rb>的確</rb><rt>てきかく</rt></ruby>に<ruby><rb>行</rb><rt>おこな</rt></ruby>う。",
+      "<ruby><rb>日頃</rb><rt>ひごろ</rt></ruby>から<ruby><rb>現品</rb><rt>げんぴん</rt></ruby>の<ruby><rb>計数管理</rb><rt>けいすうかんり</rt></ruby>をしておくことで、<ruby><rb>棚卸</rb><rt>たなおろし</rt></ruby>の<ruby><rb>際</rb><rt>さい</rt></ruby>の<ruby><rb>現品確認</rb><rt>げんぴんかくにん</rt></ruby>は<ruby><rb>省略</rb><rt>しょうりゃく</rt></ruby>できる。"
+    ],
+    expJp: "<ruby><rb>棚卸</rb><rt>たなおろし</rt></ruby>では<ruby><rb>帳簿</rb><rt>ちょうぼ</rt></ruby>と<ruby><rb>実地</rb><rt>じっち</rt></ruby>の<ruby><rb>現品確認</rb><rt>げんぴんかくにん</rt></ruby>が<ruby><rb>必要</rb><rt>ひつよう</rt></ruby>であり、<ruby><rb>省略</rb><rt>しょうりゃく</rt></ruby>はできない。",
+    expVi: "Kiểm kê vẫn cần đối chiếu hiện vật thực tế với sổ sách, không thể bỏ qua."
+  },
+  {
+    q: "<ruby><rb>余力管理</rb><rt>よりょくかんり</rt></ruby>に<ruby><rb>関</rb><rt>かん</rt></ruby>する<ruby><rb>記述</rb><rt>きじゅつ</rt></ruby>として<ruby><rb>不適切</rb><rt>ふてきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "<ruby><rb>手待</rb><rt>ても</rt></ruby>ち<ruby><rb>仕事量</rb><rt>しごとりょう</rt></ruby>は、<ruby><rb>工程</rb><rt>こうてい</rt></ruby>の<ruby><rb>作業票</rb><rt>さぎょうひょう</rt></ruby>や<ruby><rb>仕掛品</rb><rt>しかかりひん</rt></ruby>を<ruby><rb>調査</rb><rt>ちょうさ</rt></ruby>することでわかる。",
+      "<ruby><rb>負</rb><rt>ふ</rt></ruby>の<ruby><rb>余力</rb><rt>よりょく</rt></ruby>では、<ruby><rb>作業者</rb><rt>さぎょうしゃ</rt></ruby>や<ruby><rb>機械</rb><rt>きかい</rt></ruby>などの<ruby><rb>操業度</rb><rt>そうぎょうど</rt></ruby>が<ruby><rb>低下</rb><rt>ていか</rt></ruby>することになる。",
+      "<ruby><rb>余力管理</rb><rt>よりょくかんり</rt></ruby>は、<ruby><rb>進捗管理</rb><rt>しんちょくかんり</rt></ruby>と<ruby><rb>並行</rb><rt>へいこう</rt></ruby>して<ruby><rb>進</rb><rt>すす</rt></ruby>められることが<ruby><rb>望</rb><rt>のぞ</rt></ruby>ましい。",
+      "<ruby><rb>予定</rb><rt>よてい</rt></ruby>に<ruby><rb>対</rb><rt>たい</rt></ruby>して<ruby><rb>進</rb><rt>すす</rt></ruby>みすぎ、<ruby><rb>遅</rb><rt>おく</rt></ruby>れすぎの<ruby><rb>作業</rb><rt>さぎょう</rt></ruby>の<ruby><rb>把握</rb><rt>はあく</rt></ruby>は、<ruby><rb>製品別</rb><rt>せいひんべつ</rt></ruby>・<ruby><rb>工程別</rb><rt>こうていべつ</rt></ruby>の<ruby><rb>進度表</rb><rt>しんどひょう</rt></ruby>を<ruby><rb>調査</rb><rt>ちょうさ</rt></ruby>することでわかる。"
+    ],
+    expJp: "<ruby><rb>負</rb><rt>ふ</rt></ruby>の<ruby><rb>余力</rb><rt>よりょく</rt></ruby>は<ruby><rb>負荷</rb><rt>ふか</rt></ruby>が<ruby><rb>能力</rb><rt>のうりょく</rt></ruby>を<ruby><rb>超</rb><rt>こ</rt></ruby>えている<ruby><rb>状態</rb><rt>じょうたい</rt></ruby>であり、<ruby><rb>納期遅</rb><rt>のうきおく</rt></ruby>れや<ruby><rb>残業</rb><rt>ざんぎょう</rt></ruby>の<ruby><rb>要因</rb><rt>よういん</rt></ruby>となる。",
+    expVi: "Dư lực âm nghĩa là tải vượt quá năng lực, dẫn đến trễ hẹn/tăng ca chứ không phải giảm mức vận hành."
+  },
+  {
+    q: "<ruby><rb>設備</rb><rt>せつび</rt></ruby>の<ruby><rb>構成内容</rb><rt>こうせいないよう</rt></ruby>の<ruby><rb>並</rb><rt>なら</rt></ruby>び<ruby><rb>方</rb><rt>かた</rt></ruby>として<ruby><rb>適切</rb><rt>てきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "<ruby><rb>設備</rb><rt>せつび</rt></ruby>―<ruby><rb>機械</rb><rt>きかい</rt></ruby>―アイテム―ユニット―<ruby><rb>部品</rb><rt>ぶひん</rt></ruby>",
+      "<ruby><rb>設備</rb><rt>せつび</rt></ruby>―<ruby><rb>機械</rb><rt>きかい</rt></ruby>―<ruby><rb>部品</rb><rt>ぶひん</rt></ruby>―ユニット―アイテム",
+      "<ruby><rb>設備</rb><rt>せつび</rt></ruby>―<ruby><rb>機械</rb><rt>きかい</rt></ruby>―ユニット―<ruby><rb>部品</rb><rt>ぶひん</rt></ruby>―アイテム",
+      "<ruby><rb>設備</rb><rt>せつび</rt></ruby>―<ruby><rb>機械</rb><rt>きかい</rt></ruby>―ユニット―アイテム―<ruby><rb>部品</rb><rt>ぶひん</rt></ruby>"
+    ],
+    expJp: "<ruby><rb>設備</rb><rt>せつび</rt></ruby> → <ruby><rb>機械</rb><rt>きかい</rt></ruby> → ユニット → アイテム → <ruby><rb>部品</rb><rt>ぶひん</rt></ruby>の<ruby><rb>順</rb><rt>じゅん</rt></ruby>。",
+    expVi: "Thứ tự phân cấp: Thiết bị → Máy → Cụm (Unit) → Hạng mục (Item) → Linh kiện."
+  },
+  {
+    q: "<ruby><rb>以下</rb><rt>いか</rt></ruby>に<ruby><rb>示</rb><rt>しめ</rt></ruby>す[<ruby><rb>条件</rb><rt>じょうけん</rt></ruby>]の<ruby><rb>下</rb><rt>もと</rt></ruby>で、<ruby><rb>時間稼働率</rb><rt>じかんかどうりつ</rt></ruby>(%)、<ruby><rb>性能稼働率</rb><rt>せいのうかどうりつ</rt></ruby>(%)<ruby><rb>及</rb><rt>およ</rt></ruby>び<ruby><rb>適合品率</rb><rt>てきごうひんりつ</rt></ruby>(%)に<ruby><rb>該当</rb><rt>がいとう</rt></ruby>する<ruby><rb>数値</rb><rt>すうち</rt></ruby>の<ruby><rb>組合</rb><rt>くみあ</rt></ruby>せとして<ruby><rb>正</rb><rt>ただ</rt></ruby>しいものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。<ruby><rb>小数点以下第</rb><rt>しょうすうてんいかだい</rt></ruby>2<ruby><rb>位</rb><rt>い</rt></ruby>を<ruby><rb>四捨五入</rb><rt>ししゃごにゅう</rt></ruby>。",
+    sub: "<table><thead><tr><th><ruby><rb>条件項目</rb><rt>じょうけんこうもく</rt></ruby></th><th><ruby><rb>値</rb><rt>あたい</rt></ruby></th><th><ruby><rb>算出指標</rb><rt>さんしゅつしひょう</rt></ruby></th><th><ruby><rb>計算結果</rb><rt>けいさんけっか</rt></ruby></th></tr></thead><tbody><tr><td><ruby><rb>負荷時間</rb><rt>ふかじかん</rt></ruby></td><td>160<ruby><rb>時間</rb><rt>じかん</rt></ruby></td><td><ruby><rb>時間稼働率</rb><rt>じかんかどうりつ</rt></ruby></td><td>87.5%</td></tr><tr><td><ruby><rb>停止時間</rb><rt>ていしじかん</rt></ruby></td><td>20<ruby><rb>時間</rb><rt>じかん</rt></ruby></td><td><ruby><rb>性能稼働率</rb><rt>せいのうかどうりつ</rt></ruby></td><td>85.7%</td></tr><tr><td><ruby><rb>基準サイクルタイム</rb><rt>きじゅんさいくるたいむ</rt></ruby></td><td>1<ruby><rb>時間</rb><rt>じかん</rt></ruby>/<ruby><rb>個</rb><rt>こ</rt></ruby></td><td><ruby><rb>適合品率</rb><rt>てきごうひんりつ</rt></ruby></td><td>96.7%</td></tr><tr><td><ruby><rb>加工数量</rb><rt>かこうすうりょう</rt></ruby> / <ruby><rb>不適合品数</rb><rt>ふてきごうひんすう</rt></ruby></td><td>120<ruby><rb>個</rb><rt>こ</rt></ruby> / 4<ruby><rb>個</rb><rt>こ</rt></ruby></td><td><ruby><rb>設備総合効率</rb><rt>せつびそうごうこうりつ</rt></ruby></td><td>約72.5%</td></tr></tbody></table>",
+    options: [
+      "87.5 / 75.0 / 96.8",
+      "87.5 / 85.7 / 96.7",
+      "88.9 / 75.0 / 96.7",
+      "88.9 / 85.7 / 96.8"
+    ],
+    expJp: "<ruby><rb>時間稼働率</rb><rt>じかんかどうりつ</rt></ruby>=(160-20)/160=87.5%、<ruby><rb>性能稼働率</rb><rt>せいのうかどうりつ</rt></ruby>=120/140=85.7%、<ruby><rb>適合品率</rb><rt>てきごうひんりつ</rt></ruby>=116/120=96.7%。",
+    expVi: "Tỷ lệ chạy 87.5%, hiệu suất 85.7%, tỷ lệ đạt chuẩn 96.7%."
+  },
+  {
+    q: "<ruby><rb>設備劣化</rb><rt>せつびれっか</rt></ruby>の<ruby><rb>防止策</rb><rt>ぼうしさく</rt></ruby>として<ruby><rb>最</rb><rt>もっと</rt></ruby>も<ruby><rb>不適切</rb><rt>ふてきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "<ruby><rb>部品等</rb><rt>ぶひんとう</rt></ruby>の<ruby><rb>取替</rb><rt>とりか</rt></ruby>え",
+      "<ruby><rb>在庫管理</rb><rt>ざいこかんり</rt></ruby>",
+      "<ruby><rb>傾向管理</rb><rt>けいこうかんり</rt></ruby>",
+      "<ruby><rb>事後保全</rb><rt>じごほぜん</rt></ruby>"
+    ],
+    expJp: "<ruby><rb>在庫管理</rb><rt>ざいこかんり</rt></ruby>は<ruby><rb>物品</rb><rt>ぶっぴん</rt></ruby>の<ruby><rb>過不足管理</rb><rt>かふそくかんり</rt></ruby>であり、<ruby><rb>設備劣化</rb><rt>せつびれっか</rt></ruby>の<ruby><rb>直接的</rb><rt>ちょくせつてき</rt></ruby>な<ruby><rb>防止策</rb><rt>ぼうしさく</rt></ruby>ではない。",
+    expVi: "Quản lý tồn kho không phải biện pháp trực tiếp ngăn ngừa xuống cấp thiết bị."
+  },
+  {
+    q: "<ruby><rb>保全活動</rb><rt>ほぜんかつどう</rt></ruby>に<ruby><rb>関</rb><rt>かん</rt></ruby>する<ruby><rb>記述</rb><rt>きじゅつ</rt></ruby>として<ruby><rb>最</rb><rt>もっと</rt></ruby>も<ruby><rb>不適切</rb><rt>ふてきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "<ruby><rb>保全</rb><rt>ほぜん</rt></ruby>に<ruby><rb>関</rb><rt>かん</rt></ruby>する<ruby><rb>各種</rb><rt>かくしゅ</rt></ruby>の<ruby><rb>標準</rb><rt>ひょうじゅん</rt></ruby>を<ruby><rb>設定</rb><rt>せってい</rt></ruby>してから<ruby><rb>保全目標</rb><rt>ほぜんもくひょう</rt></ruby>を<ruby><rb>設定</rb><rt>せってい</rt></ruby>する。",
+      "<ruby><rb>日常保全</rb><rt>にちじょうほぜん</rt></ruby>の<ruby><rb>検査周期</rb><rt>けんさしゅうき</rt></ruby>の<ruby><rb>決定要因</rb><rt>けっていよういん</rt></ruby>の1つに、<ruby><rb>経済的</rb><rt>けいざいてき</rt></ruby>な<ruby><rb>要因</rb><rt>よういん</rt></ruby>がある。",
+      "<ruby><rb>保全計画</rb><rt>ほぜんけいかく</rt></ruby>を<ruby><rb>立案</rb><rt>りつあん</rt></ruby>してから<ruby><rb>保全費</rb><rt>ほぜんひ</rt></ruby>の<ruby><rb>予算計画</rb><rt>よさんけいかく</rt></ruby>を<ruby><rb>行</rb><rt>おこな</rt></ruby>う。",
+      "<ruby><rb>突発故障</rb><rt>とっぱつこしょう</rt></ruby>が<ruby><rb>発生</rb><rt>はっせい</rt></ruby>した<ruby><rb>場合</rb><rt>ばあい</rt></ruby>、<ruby><rb>故障</rb><rt>こしょう</rt></ruby>の<ruby><rb>分析</rb><rt>ぶんせき</rt></ruby>を<ruby><rb>行</rb><rt>おこな</rt></ruby>い、<ruby><rb>故障</rb><rt>こしょう</rt></ruby>の<ruby><rb>記録</rb><rt>きろく</rt></ruby>をとる。"
+    ],
+    expJp: "<ruby><rb>先</rb><rt>さき</rt></ruby>に<ruby><rb>保全目標</rb><rt>ほぜんもくひょう</rt></ruby>・<ruby><rb>方針</rb><rt>ほうしん</rt></ruby>を<ruby><rb>定</rb><rt>さだ</rt></ruby>め、それに<ruby><rb>基</rb><rt>もと</rt></ruby>づいて<ruby><rb>標準</rb><rt>ひょうじゅん</rt></ruby>や<ruby><rb>計画</rb><rt>けいかく</rt></ruby>を<ruby><rb>策定</rb><rt>さくてい</rt></ruby>する。",
+    expVi: "Phải xác định mục tiêu bảo trì trước rồi mới xây dựng tiêu chuẩn và kế hoạch."
+  },
+  {
+    q: "<ruby><rb>設備保全</rb><rt>せつびほぜん</rt></ruby>の<ruby><rb>検査</rb><rt>けんさ</rt></ruby>・<ruby><rb>整備</rb><rt>せいび</rt></ruby>・<ruby><rb>修理</rb><rt>しゅうり</rt></ruby>に<ruby><rb>関</rb><rt>かん</rt></ruby>する<ruby><rb>記述</rb><rt>きじゅつ</rt></ruby>として<ruby><rb>不適切</rb><rt>ふてきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "<ruby><rb>修理</rb><rt>しゅうり</rt></ruby>は、<ruby><rb>突発修理</rb><rt>とっぱつしゅうり</rt></ruby>、<ruby><rb>事後修理</rb><rt>じごしゅうり</rt></ruby>、<ruby><rb>予防修理</rb><rt>よぼうしゅうり</rt></ruby>、<ruby><rb>定期修理</rb><rt>ていきしゅうり</rt></ruby>、<ruby><rb>改修</rb><rt>かいしゅう</rt></ruby><ruby><rb>及</rb><rt>およ</rt></ruby>び<ruby><rb>一般補修</rb><rt>いっぱんほしゅう</rt></ruby>から<ruby><rb>成</rb><rt>な</rt></ruby>る。",
+      "<ruby><rb>整備活動</rb><rt>せいびかつどう</rt></ruby>として、<ruby><rb>製造部門</rb><rt>せいぞうぶもん</rt></ruby>では、<ruby><rb>清掃</rb><rt>せいそう</rt></ruby>、<ruby><rb>給油</rb><rt>きゅうゆ</rt></ruby>等の<ruby><rb>基本的</rb><rt>きほんてき</rt></ruby>な5Sに<ruby><rb>基</rb><rt>もと</rt></ruby>づく<ruby><rb>整備</rb><rt>せいび</rt></ruby>がある。",
+      "<ruby><rb>突発修理</rb><rt>とっぱつしゅうり</rt></ruby>とは、<ruby><rb>操業上不具合</rb><rt>そうぎょうじょうふぐあい</rt></ruby>があった<ruby><rb>点</rb><rt>てん</rt></ruby>などを<ruby><rb>改良</rb><rt>かいりょう</rt></ruby>する<ruby><rb>工事</rb><rt>こうじ</rt></ruby>のことをいう。",
+      "<ruby><rb>設備保全</rb><rt>せつびほぜん</rt></ruby>は、<ruby><rb>日常保全</rb><rt>にちじょうほぜん</rt></ruby>、<ruby><rb>検査</rb><rt>けんさ</rt></ruby><ruby><rb>及</rb><rt>およ</rt></ruby>び<ruby><rb>修理</rb><rt>しゅうり</rt></ruby>から<ruby><rb>成</rb><rt>な</rt></ruby>る。"
+    ],
+    expJp: "<ruby><rb>不具合</rb><rt>ふぐあい</rt></ruby>の<ruby><rb>改良工事</rb><rt>かいりょうこうじ</rt></ruby>は「<ruby><rb>改修</rb><rt>かいしゅう</rt></ruby>」であり、<ruby><rb>突発修理</rb><rt>とっぱつしゅうり</rt></ruby>は<ruby><rb>突発故障</rb><rt>とっぱつこしょう</rt></ruby>への<ruby><rb>緊急復旧</rb><rt>きんきゅうふっきゅう</rt></ruby>。",
+    expVi: "Cải tạo/cải tiến là 改修, còn sửa chữa đột xuất là khắc phục sự cố phát sinh bất ngờ."
+  },
+  {
+    q: "<ruby><rb>発注企業</rb><rt>はっちゅうきぎょう</rt></ruby>が<ruby><rb>外注先</rb><rt>がいちゅうさき</rt></ruby>に、<ruby><rb>資材</rb><rt>しざい</rt></ruby>・<ruby><rb>金型</rb><rt>かながた</rt></ruby>・<ruby><rb>治工具</rb><rt>じこうぐ</rt></ruby>・<ruby><rb>製造設備</rb><rt>せいぞうせつび</rt></ruby>・<ruby><rb>試験設備</rb><rt>しけんせつび</rt></ruby>などを<ruby><rb>支給</rb><rt>しきゅう</rt></ruby>、または<ruby><rb>貸与</rb><rt>たいよ</rt></ruby>する<ruby><rb>目的</rb><rt>もくてき</rt></ruby>として<ruby><rb>最</rb><rt>もっと</rt></ruby>も<ruby><rb>優先度</rb><rt>ゆうせんど</rt></ruby>が<ruby><rb>低</rb><rt>ひく</rt></ruby>いものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "<ruby><rb>品質</rb><rt>ひんしつ</rt></ruby>の<ruby><rb>維持</rb><rt>いじ</rt></ruby>",
+      "<ruby><rb>資産</rb><rt>しさん</rt></ruby>の<ruby><rb>圧縮</rb><rt>あっしゅく</rt></ruby>",
+      "コストの<ruby><rb>引</rb><rt>ひ</rt></ruby>き<ruby><rb>下</rb><rt>さ</rt></ruby>げ",
+      "<ruby><rb>納期遅延</rb><rt>のうきちえん</rt></ruby>の<ruby><rb>防止</rb><rt>ぼうし</rt></ruby>"
+    ],
+    expJp: "<ruby><rb>貸与</rb><rt>たいよ</rt></ruby>・<ruby><rb>支給</rb><rt>しきゅう</rt></ruby>の<ruby><rb>主目的</rb><rt>しゅもくてき</rt></ruby>は<ruby><rb>品質維持</rb><rt>ひんしついじ</rt></ruby>・コスト<ruby><rb>低減</rb><rt>ていげん</rt></ruby>・<ruby><rb>納期確保</rb><rt>のうきかくほ</rt></ruby>であり、<ruby><rb>自社資産</rb><rt>じしゃしさん</rt></ruby>の<ruby><rb>圧縮</rb><rt>あっしゅく</rt></ruby>は<ruby><rb>優先度</rb><rt>ゆうせんど</rt></ruby>が<ruby><rb>低</rb><rt>ひく</rt></ruby>い。",
+    expVi: "Cho mượn/cấp khuôn mẫu, thiết bị ưu tiên chất lượng, chi phí và tiến độ, không phải giảm tài sản."
+  },
+  {
+    q: "<ruby><rb>商品</rb><rt>しょうひん</rt></ruby>を<ruby><rb>在庫</rb><rt>ざいこ</rt></ruby>する<ruby><rb>倉庫</rb><rt>そうこ</rt></ruby>における<ruby><rb>作業</rb><rt>さぎょう</rt></ruby>の<ruby><rb>流</rb><rt>なが</rt></ruby>れとして<ruby><rb>最</rb><rt>もっと</rt></ruby>も<ruby><rb>適切</rb><rt>てきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "トラック<ruby><rb>到着</rb><rt>とうちゃく</rt></ruby>→<ruby><rb>荷降</rb><rt>にお</rt></ruby>ろし→<ruby><rb>検収</rb><rt>けんしゅう</rt></ruby>→<ruby><rb>検品</rb><rt>けんぴん</rt></ruby>→<ruby><rb>仕分</rb><rt>しわ</rt></ruby>→<ruby><rb>保管場所</rb><rt>ほかんばしょ</rt></ruby>へ<ruby><rb>格納</rb><rt>かくのう</rt></ruby>→ピッキング→<ruby><rb>荷揃</rb><rt>にぞろ</rt></ruby>え→<ruby><rb>検品</rb><rt>けんぴん</rt></ruby>→<ruby><rb>積込</rb><rt>つみこ</rt></ruby>み→トラック<ruby><rb>出発</rb><rt>しゅっぱつ</rt></ruby>",
+      "トラック<ruby><rb>到着</rb><rt>とうちゃく</rt></ruby>→<ruby><rb>荷降</rb><rt>にお</rt></ruby>ろし→<ruby><rb>検収</rb><rt>けんしゅう</rt></ruby>→<ruby><rb>検品</rb><rt>けんぴん</rt></ruby>→<ruby><rb>仕分</rb><rt>しわ</rt></ruby>→<ruby><rb>保管場所</rb><rt>ほかんばしょ</rt></ruby>へ<ruby><rb>格納</rb><rt>かくのう</rt></ruby>→ピッキング→<ruby><rb>積込</rb><rt>つみこ</rt></ruby>み→<ruby><rb>荷揃</rb><rt>にぞろ</rt></ruby>え→<ruby><rb>検品</rb><rt>けんぴん</rt></ruby>→トラック<ruby><rb>出発</rb><rt>しゅっぱつ</rt></ruby>",
+      "トラック<ruby><rb>到着</rb><rt>とうちゃく</rt></ruby>→<ruby><rb>荷降</rb><rt>にお</rt></ruby>ろし→<ruby><rb>検品</rb><rt>けんぴん</rt></ruby>→<ruby><rb>検収</rb><rt>けんしゅう</rt></ruby>→<ruby><rb>仕分</rb><rt>しわ</rt></ruby>→<ruby><rb>保管場所</rb><rt>ほかんばしょ</rt></ruby>へ<ruby><rb>格納</rb><rt>かくのう</rt></ruby>→ピッキング→<ruby><rb>荷揃</rb><rt>にぞろ</rt></ruby>え→<ruby><rb>検品</rb><rt>けんぴん</rt></ruby>→<ruby><rb>積込</rb><rt>つみこ</rt></ruby>み→トラック<ruby><rb>出発</rb><rt>しゅっぱつ</rt></ruby>",
+      "トラック<ruby><rb>到着</rb><rt>とうちゃく</rt></ruby>→<ruby><rb>検品</rb><rt>けんぴん</rt></ruby>→<ruby><rb>検収</rb><rt>けんしゅう</rt></ruby>→<ruby><rb>荷降</rb><rt>にお</rt></ruby>ろし→<ruby><rb>仕分</rb><rt>しわ</rt></ruby>→<ruby><rb>保管場所</rb><rt>ほかんばしょ</rt></ruby>へ<ruby><rb>格納</rb><rt>かくのう</rt></ruby>→ピッキング→<ruby><rb>積込</rb><rt>つみこ</rt></ruby>み→<ruby><rb>荷揃</rb><rt>にぞろ</rt></ruby>え→<ruby><rb>検品</rb><rt>けんぴん</rt></ruby>→トラック<ruby><rb>出発</rb><rt>しゅっぱつ</rt></ruby>"
+    ],
+    expJp: "<ruby><rb>荷降</rb><rt>にお</rt></ruby>ろし→<ruby><rb>検品</rb><rt>けんぴん</rt></ruby>→<ruby><rb>検収</rb><rt>けんしゅう</rt></ruby>→<ruby><rb>仕分</rb><rt>しわ</rt></ruby>→<ruby><rb>格納</rb><rt>かくのう</rt></ruby>→ピッキング→<ruby><rb>荷揃</rb><rt>にぞろ</rt></ruby>え→<ruby><rb>検品</rb><rt>けんぴん</rt></ruby>→<ruby><rb>積込</rb><rt>つみこ</rt></ruby>みが<ruby><rb>自然</rb><rt>しぜん</rt></ruby>。",
+    expVi: "Quy trình chuẩn: dỡ hàng → kiểm hàng → nghiệm thu → phân loại → lưu kho → lấy hàng → gom hàng → kiểm xuất → xếp xe."
+  },
+  {
+    q: "<ruby><rb>棚卸</rb><rt>たなおろし</rt></ruby>に<ruby><rb>関</rb><rt>かん</rt></ruby>する<ruby><rb>記述</rb><rt>きじゅつ</rt></ruby>として<ruby><rb>最</rb><rt>もっと</rt></ruby>も<ruby><rb>不適切</rb><rt>ふてきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "<ruby><rb>定期棚卸</rb><rt>ていきたなおろし</rt></ruby>は、<ruby><rb>企業</rb><rt>きぎょう</rt></ruby>の<ruby><rb>決算</rb><rt>けっさん</rt></ruby>を<ruby><rb>主</rb><rt>しゅ</rt></ruby>たる<ruby><rb>目的</rb><rt>もくてき</rt></ruby>として<ruby><rb>行</rb><rt>おこな</rt></ruby>われる。",
+      "<ruby><rb>現品</rb><rt>げんぴん</rt></ruby>には、<ruby><rb>棚札</rb><rt>たなふだ</rt></ruby>、<ruby><rb>現品札</rb><rt>げんぴんふだ</rt></ruby>、<ruby><rb>棚卸</rb><rt>たなおろし</rt></ruby>カードなどを<ruby><rb>取</rb><rt>と</rt></ruby>り<ruby><rb>付</rb><rt>つ</rt></ruby>け、<ruby><rb>棚卸担当者</rb><rt>たなおろしたんとうしゃ</rt></ruby>によく<ruby><rb>見</rb><rt>み</rt></ruby>えるような<ruby><rb>状態</rb><rt>じょうたい</rt></ruby>にしておくとよい。",
+      "<ruby><rb>常時棚卸</rb><rt>じょうじたなおろし</rt></ruby>は、<ruby><rb>倉庫全体</rb><rt>そうこぜんたい</rt></ruby>の<ruby><rb>入出庫作業</rb><rt>にゅうしゅっこさぎょう</rt></ruby>を<ruby><rb>停止</rb><rt>ていし</rt></ruby>して<ruby><rb>行</rb><rt>おこな</rt></ruby>われる。",
+      "<ruby><rb>棚卸</rb><rt>たなおろし</rt></ruby>の<ruby><rb>実施</rb><rt>じっし</rt></ruby>に<ruby><rb>当</rb><rt>あ</rt></ruby>たっては、<ruby><rb>棚卸</rb><rt>たなおろし</rt></ruby>の<ruby><rb>作業手順</rb><rt>さぎょうてじゅん</rt></ruby>、<ruby><rb>事務手続</rb><rt>じむてつづ</rt></ruby>などを<ruby><rb>標準化</rb><rt>ひょうじゅんか</rt></ruby>しておく<ruby><rb>必要</rb><rt>ひつよう</rt></ruby>がある。"
+    ],
+    expJp: "<ruby><rb>倉庫全体</rb><rt>そうこぜんたい</rt></ruby>を<ruby><rb>止</rb><rt>と</rt></ruby>めて<ruby><rb>行</rb><rt>おこな</rt></ruby>うのは<ruby><rb>一斉棚卸</rb><rt>いっせいたなおろし</rt></ruby>であり、<ruby><rb>常時棚卸</rb><rt>じょうじたなおろし</rt></ruby>は<ruby><rb>稼働中</rb><rt>かどうちゅう</rt></ruby>に<ruby><rb>順次</rb><rt>じゅんじ</rt></ruby><ruby><rb>実施</rb><rt>じっし</rt></ruby>する。",
+    expVi: "Kiểm kê thường xuyên (常時棚卸) thực hiện cuốn chiếu, không cần dừng toàn bộ kho."
+  },
+  {
+    q: "<ruby><rb>物流</rb><rt>ぶつりゅう</rt></ruby>コストにおける「<ruby><rb>機能別分類</rb><rt>きのうべつぶんるい</rt></ruby>」の<ruby><rb>費用項目</rb><rt>ひようこうもく</rt></ruby>として<ruby><rb>不適切</rb><rt>ふてきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "<ruby><rb>輸送費</rb><rt>ゆそうひ</rt></ruby>",
+      "<ruby><rb>包装費</rb><rt>ほうそうひ</rt></ruby>",
+      "<ruby><rb>流通加工費</rb><rt>りゅうつうかこうひ</rt></ruby>",
+      "<ruby><rb>廃棄物流費</rb><rt>はいきぶつりゅうひ</rt></ruby>"
+    ],
+    expJp: "<ruby><rb>機能別分類</rb><rt>きのうべつぶんるい</rt></ruby>は<ruby><rb>輸送費</rb><rt>ゆそうひ</rt></ruby>・<ruby><rb>保管費</rb><rt>ほかんひ</rt></ruby>・<ruby><rb>荷役費</rb><rt>にやくひ</rt></ruby>・<ruby><rb>包装費</rb><rt>ほうそうひ</rt></ruby>・<ruby><rb>流通加工費</rb><rt>りゅうつうかこうひ</rt></ruby>・<ruby><rb>物流管理費</rb><rt>ぶつりゅうかんりひ</rt></ruby>。",
+    expVi: "Phân loại theo chức năng gồm vận tải, lưu kho, bốc xếp, đóng gói, gia công phân phối, quản lý."
+  },
+  {
+    q: "<ruby><rb>倉庫</rb><rt>そうこ</rt></ruby>の<ruby><rb>機能別分類</rb><rt>きのうべつぶんるい</rt></ruby>として<ruby><rb>不適切</rb><rt>ふてきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "<ruby><rb>在庫型</rb><rt>ざいこがた</rt></ruby>センター",
+      "<ruby><rb>通過型</rb><rt>つうかがた</rt></ruby>センター",
+      "<ruby><rb>流通加工型</rb><rt>りゅうつうかこうがた</rt></ruby>センター",
+      "<ruby><rb>自動倉庫型</rb><rt>じどうそうこがた</rt></ruby>センター"
+    ],
+    expJp: "<ruby><rb>自動倉庫</rb><rt>じどうそうこ</rt></ruby>は<ruby><rb>設備形態</rb><rt>せつびけいたい</rt></ruby>であり、<ruby><rb>機能別</rb><rt>きのうべつ</rt></ruby>の<ruby><rb>分類</rb><rt>ぶんるい</rt></ruby>ではない。",
+    expVi: "Kho tự động là phân loại theo thiết bị/cấu trúc, không phải theo chức năng."
+  },
+  {
+    q: "<ruby><rb>工場内物流</rb><rt>こうじょうないぶつりゅう</rt></ruby>を<ruby><rb>効率的</rb><rt>こうりつてき</rt></ruby>かつ<ruby><rb>経済的</rb><rt>けいざいてき</rt></ruby>に<ruby><rb>行</rb><rt>おこな</rt></ruby>う<ruby><rb>方法</rb><rt>ほうほう</rt></ruby>に<ruby><rb>関</rb><rt>かん</rt></ruby>する<ruby><rb>記述</rb><rt>きじゅつ</rt></ruby>として<ruby><rb>不適切</rb><rt>ふてきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "ユニットロードシステムとは、<ruby><rb>個々</rb><rt>ここ</rt></ruby>の<ruby><rb>貨物</rb><rt>かもつ</rt></ruby>をある<ruby><rb>単位</rb><rt>たんい</rt></ruby>にまとめた<ruby><rb>状態</rb><rt>じょうたい</rt></ruby>で、<ruby><rb>一連</rb><rt>いちれん</rt></ruby>の<ruby><rb>輸送</rb><rt>ゆそう</rt></ruby>、<ruby><rb>保管</rb><rt>ほかん</rt></ruby>、<ruby><rb>荷役</rb><rt>にやく</rt></ruby>を<ruby><rb>行</rb><rt>おこな</rt></ruby>うシステムである。",
+      "パレットシステムは、<ruby><rb>部品</rb><rt>ぶひん</rt></ruby>・<ruby><rb>製品</rb><rt>せいひん</rt></ruby>をパレットに<ruby><rb>載</rb><rt>の</rt></ruby>せて<ruby><rb>運搬</rb><rt>うんぱん</rt></ruby>するもので、<ruby><rb>輸送</rb><rt>ゆそう</rt></ruby>だけでなく<ruby><rb>保管</rb><rt>ほかん</rt></ruby>にも<ruby><rb>利用</rb><rt>りよう</rt></ruby>できる。",
+      "<ruby><rb>運搬活性分析</rb><rt>うんぱんかっせいぶんせき</rt></ruby>では、<ruby><rb>運搬開始</rb><rt>うんぱんかいし</rt></ruby>から<ruby><rb>完了</rb><rt>かんりょう</rt></ruby>までの<ruby><rb>状況</rb><rt>じょうきょう</rt></ruby>を<ruby><rb>移動方法</rb><rt>いどうほうほう</rt></ruby>の<ruby><rb>違</rb><rt>ちが</rt></ruby>いにより、<ruby><rb>数値化</rb><rt>すうちか</rt></ruby>し<ruby><rb>活性示数</rb><rt>かっせいしすう</rt></ruby>で<ruby><rb>表</rb><rt>あらわ</rt></ruby>す。",
+      "<ruby><rb>重力化</rb><rt>じゅうりょくか</rt></ruby>の<ruby><rb>原則</rb><rt>げんそく</rt></ruby>は、<ruby><rb>部品</rb><rt>ぶひん</rt></ruby>・<ruby><rb>製品</rb><rt>せいひん</rt></ruby>の<ruby><rb>運搬</rb><rt>うんぱん</rt></ruby>に<ruby><rb>重力</rb><rt>じゅうりょく</rt></ruby>を<ruby><rb>活用</rb><rt>かつよう</rt></ruby>して<ruby><rb>人力</rb><rt>じんりょく</rt></ruby>や<ruby><rb>動力</rb><rt>どうりょく</rt></ruby>を<ruby><rb>省</rb><rt>はぶ</rt></ruby>くために<ruby><rb>用</rb><rt>もち</rt></ruby>いられる。"
+    ],
+    expJp: "<ruby><rb>運搬活性分析</rb><rt>うんぱんかっせいぶんせき</rt></ruby>は<ruby><rb>荷姿</rb><rt>にすがた</rt></ruby>・<ruby><rb>置</rb><rt>お</rt></ruby>き<ruby><rb>方</rb><rt>かた</rt></ruby>（<ruby><rb>動</rb><rt>うご</rt></ruby>かしやすさ）を<ruby><rb>数値化</rb><rt>すうちか</rt></ruby>する<ruby><rb>分析</rb><rt>ぶんせき</rt></ruby>。",
+    expVi: "Phân tích độ linh hoạt vận chuyển đánh giá mức độ dễ di chuyển (cách đặt/đóng gói), không chỉ khác biệt cách di chuyển."
+  },
+  {
+    q: "<ruby><rb>品質管理</rb><rt>ひんしつかんり</rt></ruby>の<ruby><rb>考</rb><rt>かんが</rt></ruby>え<ruby><rb>方</rb><rt>かた</rt></ruby>として<ruby><rb>適切</rb><rt>てきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "<ruby><rb>製造品質</rb><rt>せいぞうひんしつ</rt></ruby>は、「ねらいの<ruby><rb>品質</rb><rt>ひんしつ</rt></ruby>」とも<ruby><rb>呼</rb><rt>よ</rt></ruby>ばれる。",
+      "<ruby><rb>代用特性</rb><rt>だいようとくせい</rt></ruby>は、<ruby><rb>真</rb><rt>しん</rt></ruby>の<ruby><rb>特性</rb><rt>とくせい</rt></ruby>を<ruby><rb>直接測定</rb><rt>ちょくせつそくてい</rt></ruby>することが<ruby><rb>困難</rb><rt>こんなん</rt></ruby>な<ruby><rb>場合</rb><rt>ばあい</rt></ruby>に<ruby><rb>用</rb><rt>もち</rt></ruby>いられる。",
+      "<ruby><rb>検査基準</rb><rt>けんさきじゅん</rt></ruby>は、<ruby><rb>消費者</rb><rt>しょうひしゃ</rt></ruby>に<ruby><rb>示</rb><rt>しめ</rt></ruby>すべき<ruby><rb>品質</rb><rt>ひんしつ</rt></ruby>の<ruby><rb>水準</rb><rt>すいじゅん</rt></ruby>である。",
+      "<ruby><rb>管理</rb><rt>かんり</rt></ruby>のサイクルは、<ruby><rb>計画</rb><rt>けいかく</rt></ruby>→<ruby><rb>実施</rb><rt>じっし</rt></ruby>→<ruby><rb>対策</rb><rt>たいさく</rt></ruby>→<ruby><rb>評価</rb><rt>ひょうか</rt></ruby>の<ruby><rb>順</rb><rt>じゅん</rt></ruby>に<ruby><rb>回</rb><rt>まわ</rt></ruby>す。"
+    ],
+    expJp: "<ruby><rb>代用特性</rb><rt>だいようとくせい</rt></ruby>は<ruby><rb>真</rb><rt>しん</rt></ruby>の<ruby><rb>特性</rb><rt>とくせい</rt></ruby>を<ruby><rb>直接測</rb><rt>ちょくせつはか</rt></ruby>れないときに<ruby><rb>代替</rb><rt>だいたい</rt></ruby>として<ruby><rb>使</rb><rt>つか</rt></ruby>う。",
+    expVi: "Đặc tính thay thế dùng khi khó đo trực tiếp đặc tính thực."
+  },
+  {
+    q: "<ruby><rb>品質管理</rb><rt>ひんしつかんり</rt></ruby>データの<ruby><rb>取</rb><rt>と</rt></ruby>り<ruby><rb>方</rb><rt>かた</rt></ruby>に<ruby><rb>関</rb><rt>かん</rt></ruby>する<ruby><rb>記述</rb><rt>きじゅつ</rt></ruby>として<ruby><rb>最</rb><rt>もっと</rt></ruby>も<ruby><rb>適切</rb><rt>てきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "<ruby><rb>一般</rb><rt>いっぱん</rt></ruby>に<ruby><rb>不適合</rb><rt>ふてきごう</rt></ruby>の<ruby><rb>項目</rb><rt>こうもく</rt></ruby>ごとの<ruby><rb>発生数量</rb><rt>はっせいすうりょう</rt></ruby>を<ruby><rb>調</rb><rt>しら</rt></ruby>べて、<ruby><rb>原因</rb><rt>げんいん</rt></ruby>を<ruby><rb>追究</rb><rt>ついきゅう</rt></ruby>するためには<ruby><rb>定性的</rb><rt>ていせいてき</rt></ruby>なチェックシートが<ruby><rb>使</rb><rt>つか</rt></ruby>われる。",
+      "<ruby><rb>母集団</rb><rt>ぼしゅうだん</rt></ruby>の<ruby><rb>性質</rb><rt>せいしつ</rt></ruby>を<ruby><rb>正</rb><rt>ただ</rt></ruby>しく<ruby><rb>推測</rb><rt>すいそく</rt></ruby>するには、<ruby><rb>意図的</rb><rt>いとてき</rt></ruby>にサンプルを<ruby><rb>取</rb><rt>と</rt></ruby>る<ruby><rb>必要</rb><rt>ひつよう</rt></ruby>がある。",
+      "<ruby><rb>品質管理</rb><rt>ひんしつかんり</rt></ruby>で<ruby><rb>用</rb><rt>もち</rt></ruby>いられるデータのうち、<ruby><rb>不適合率</rb><rt>ふてきごうりつ</rt></ruby>は<ruby><rb>計量値</rb><rt>けいりょうち</rt></ruby>である。",
+      "サンプルを<ruby><rb>取</rb><rt>と</rt></ruby>る<ruby><rb>場合</rb><rt>ばあい</rt></ruby>、<ruby><rb>製造工程</rb><rt>せいぞうこうてい</rt></ruby>などの<ruby><rb>連続的</rb><rt>れんぞくてき</rt></ruby>に<ruby><rb>製品</rb><rt>せいひん</rt></ruby>が<ruby><rb>製造</rb><rt>せいぞう</rt></ruby>される<ruby><rb>集団</rb><rt>しゅうだん</rt></ruby>は<ruby><rb>無限母集団</rb><rt>むげんぼしゅうだん</rt></ruby>として<ruby><rb>取扱</rb><rt>とりあつか</rt></ruby>う。"
+    ],
+    expJp: "<ruby><rb>連続的</rb><rt>れんぞくてき</rt></ruby>に<ruby><rb>生産</rb><rt>せいさん</rt></ruby>される<ruby><rb>工程</rb><rt>こうてい</rt></ruby>の<ruby><rb>集団</rb><rt>しゅうだん</rt></ruby>は<ruby><rb>統計</rb><rt>とうけい</rt></ruby>上<ruby><rb>無限母集団</rb><rt>むげんぼしゅうだん</rt></ruby>として<ruby><rb>扱</rb><rt>あつか</rt></ruby>う。",
+    expVi: "Quá trình sản xuất liên tục được coi là tổng thể vô hạn trong thống kê."
+  },
+  {
+    q: "<ruby><rb>検査</rb><rt>けんさ</rt></ruby>に<ruby><rb>関</rb><rt>かん</rt></ruby>する<ruby><rb>記述</rb><rt>きじゅつ</rt></ruby>として<ruby><rb>不適切</rb><rt>ふてきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "<ruby><rb>製品</rb><rt>せいひん</rt></ruby>の<ruby><rb>出荷時</rb><rt>しゅっかじ</rt></ruby>には<ruby><rb>検査</rb><rt>けんさ</rt></ruby>にコストをかけ、<ruby><rb>品質</rb><rt>ひんしつ</rt></ruby>を<ruby><rb>保証</rb><rt>ほしょう</rt></ruby>する<ruby><rb>必要</rb><rt>ひつよう</rt></ruby>がある。",
+      "<ruby><rb>検査</rb><rt>けんさ</rt></ruby>で<ruby><rb>不適合品</rb><rt>ふてきごうひん</rt></ruby>が<ruby><rb>出</rb><rt>で</rt></ruby>ていなくとも、<ruby><rb>品質特性</rb><rt>ひんしつとくせい</rt></ruby>の<ruby><rb>平均値</rb><rt>へいきんち</rt></ruby>が<ruby><rb>規格値</rb><rt>きかくち</rt></ruby>に<ruby><rb>近</rb><rt>ちか</rt></ruby>づいてくれば、<ruby><rb>早</rb><rt>はや</rt></ruby>めの<ruby><rb>対策</rb><rt>たいさく</rt></ruby>を<ruby><rb>取</rb><rt>と</rt></ruby>る<ruby><rb>必要</rb><rt>ひつよう</rt></ruby>がある。",
+      "<ruby><rb>製造担当者</rb><rt>せいぞうたんとうしゃ</rt></ruby>が<ruby><rb>自工程</rb><rt>じこうてい</rt></ruby>で<ruby><rb>製造</rb><rt>せいぞう</rt></ruby>した<ruby><rb>製品</rb><rt>せいひん</rt></ruby>や<ruby><rb>半製品</rb><rt>はんせいひん</rt></ruby>に<ruby><rb>対</rb><rt>たい</rt></ruby>して<ruby><rb>自</rb><rt>みずか</rt></ruby>らチェックを<ruby><rb>行</rb><rt>おこな</rt></ruby>う<ruby><rb>検査</rb><rt>けんさ</rt></ruby>を<ruby><rb>自主検査</rb><rt>じしゅけんさ</rt></ruby>という。",
+      "<ruby><rb>外注先</rb><rt>がいちゅうさき</rt></ruby>の<ruby><rb>管理</rb><rt>かんり</rt></ruby>レベルが<ruby><rb>高</rb><rt>たか</rt></ruby>く、バラツキが<ruby><rb>十分</rb><rt>じゅうぶん</rt></ruby>に<ruby><rb>小</rb><rt>ちい</rt></ruby>さい<ruby><rb>場合</rb><rt>ばあい</rt></ruby>には、<ruby><rb>緩</rb><rt>ゆる</rt></ruby>い<ruby><rb>検査</rb><rt>けんさ</rt></ruby>の<ruby><rb>適用</rb><rt>てきよう</rt></ruby>や<ruby><rb>無検査</rb><rt>むけんさ</rt></ruby>とすることが<ruby><rb>可能</rb><rt>かのう</rt></ruby>である。"
+    ],
+    expJp: "<ruby><rb>品質</rb><rt>ひんしつ</rt></ruby>は<ruby><rb>工程</rb><rt>こうてい</rt></ruby>で<ruby><rb>作</rb><rt>つく</rt></ruby>り<ruby><rb>込</rb><rt>こ</rt></ruby>むものであり、<ruby><rb>出荷検査</rb><rt>しゅっかけんさ</rt></ruby>だけで<ruby><rb>保証</rb><rt>ほしょう</rt></ruby>・コスト<ruby><rb>負担</rb><rt>ふたん</rt></ruby>を<ruby><rb>正当化</rb><rt>せいとうか</rt></ruby>するのは<ruby><rb>不適切</rb><rt>ふてきせつ</rt></ruby>。",
+    expVi: "Chất lượng phải được tạo ra từ quy trình, không thể chỉ dựa vào chi phí kiểm tra xuất xưởng."
+  },
+  {
+    q: "<ruby><rb>品質保証</rb><rt>ひんしつほしょう</rt></ruby>に<ruby><rb>関</rb><rt>かん</rt></ruby>する<ruby><rb>記述</rb><rt>きじゅつ</rt></ruby>として<ruby><rb>適切</rb><rt>てきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "PL<ruby><rb>法</rb><rt>ほう</rt></ruby>では、<ruby><rb>被害者</rb><rt>ひがいしゃ</rt></ruby>が<ruby><rb>加害者</rb><rt>かがいしゃ</rt></ruby>の<ruby><rb>過失</rb><rt>かしつ</rt></ruby>を<ruby><rb>証明</rb><rt>しょうめい</rt></ruby>する<ruby><rb>必要</rb><rt>ひつよう</rt></ruby>がある。",
+      "トレーサビリティとは、<ruby><rb>製品</rb><rt>せいひん</rt></ruby>に<ruby><rb>欠陥</rb><rt>けっかん</rt></ruby>があるとき、<ruby><rb>生産者</rb><rt>せいさんしゃ</rt></ruby>が<ruby><rb>公表</rb><rt>こうひょう</rt></ruby>して<ruby><rb>製品</rb><rt>せいひん</rt></ruby>を<ruby><rb>回収</rb><rt>かいしゅう</rt></ruby>・<ruby><rb>修理</rb><rt>しゅうり</rt></ruby>することをいう。",
+      "クレーム<ruby><rb>処理</rb><rt>しょり</rt></ruby>には<ruby><rb>応急処理</rb><rt>おうきゅうしょり</rt></ruby>と<ruby><rb>恒久処理</rb><rt>こうきゅうしょり</rt></ruby>があるが、<ruby><rb>不適合品</rb><rt>ふてきごうひん</rt></ruby>の<ruby><rb>是正処理</rb><rt>ぜせいしょり</rt></ruby>は<ruby><rb>恒久処理</rb><rt>こうきゅうしょり</rt></ruby>の1つである。",
+      "<ruby><rb>製造物責任</rb><rt>せいぞうぶつせきにん</rt></ruby>の<ruby><rb>考</rb><rt>かんが</rt></ruby>え<ruby><rb>方</rb><rt>かた</rt></ruby>として、<ruby><rb>製品</rb><rt>せいひん</rt></ruby>の<ruby><rb>欠陥</rb><rt>けっかん</rt></ruby>は、<ruby><rb>設計上</rb><rt>せっけいじょう</rt></ruby>、<ruby><rb>製造上</rb><rt>せいぞうじょう</rt></ruby><ruby><rb>及</rb><rt>およ</rt></ruby>び<ruby><rb>指示</rb><rt>しじ</rt></ruby>・<ruby><rb>警告上</rb><rt>けいこくじょう</rt></ruby>の<ruby><rb>欠陥</rb><rt>けっかん</rt></ruby>に<ruby><rb>分類</rb><rt>ぶんるい</rt></ruby>される。"
+    ],
+    expJp: "PL<ruby><rb>法</rb><rt>ほう</rt></ruby>の<ruby><rb>欠陥</rb><rt>けっかん</rt></ruby>は<ruby><rb>設計上</rb><rt>せっけいじょう</rt></ruby>・<ruby><rb>製造上</rb><rt>せいぞうじょう</rt></ruby>・<ruby><rb>指示</rb><rt>しじ</rt></ruby>・<ruby><rb>警告上</rb><rt>けいこくじょう</rt></ruby>の3<ruby><rb>分類</rb><rt>ぶんるい</rt></ruby>。",
+    expVi: "Khiếm khuyết theo luật PL gồm thiết kế, sản xuất và hướng dẫn/cảnh báo."
+  },
+  {
+    q: "<ruby><rb>成行原価</rb><rt>なりゆきげんか</rt></ruby>の<ruby><rb>記述</rb><rt>きじゅつ</rt></ruby>として<ruby><rb>最</rb><rt>もっと</rt></ruby>も<ruby><rb>適切</rb><rt>てきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "<ruby><rb>原価要素</rb><rt>げんかようそ</rt></ruby>ごとに<ruby><rb>集計</rb><rt>しゅうけい</rt></ruby>して<ruby><rb>求</rb><rt>もと</rt></ruby>めた<ruby><rb>製造原価</rb><rt>せいぞうげんか</rt></ruby>に、<ruby><rb>販売費及</rb><rt>はんばいひおよ</rt></ruby>び<ruby><rb>一般管理費</rb><rt>いっぱんかんりひ</rt></ruby>を<ruby><rb>合計</rb><rt>ごうけい</rt></ruby>した<ruby><rb>原価</rb><rt>げんか</rt></ruby>",
+      "<ruby><rb>現行</rb><rt>げんこう</rt></ruby>の<ruby><rb>技術</rb><rt>ぎじゅつ</rt></ruby>をもとに<ruby><rb>見積</rb><rt>みつも</rt></ruby>もった<ruby><rb>原価</rb><rt>げんか</rt></ruby>",
+      "<ruby><rb>過去</rb><rt>かこ</rt></ruby>において<ruby><rb>発生</rb><rt>はっせい</rt></ruby>し、<ruby><rb>回収不能</rb><rt>かいしゅうふのう</rt></ruby>になった<ruby><rb>投資額</rb><rt>とうしがく</rt></ruby>のように<ruby><rb>意思決定</rb><rt>いしけってい</rt></ruby>に<ruby><rb>影響</rb><rt>えいきょう</rt></ruby>を<ruby><rb>及</rb><rt>およ</rt></ruby>ぼさない<ruby><rb>原価</rb><rt>げんか</rt></ruby>",
+      "<ruby><rb>標準</rb><rt>ひょうじゅん</rt></ruby>の<ruby><rb>操業度</rb><rt>そうぎょうど</rt></ruby>において、<ruby><rb>標準</rb><rt>ひょうじゅん</rt></ruby>の<ruby><rb>能率</rb><rt>のうりょく</rt></ruby>と<ruby><rb>原価率</rb><rt>げんかりつ</rt></ruby>を<ruby><rb>適用</rb><rt>てきよう</rt></ruby>して<ruby><rb>算出</rb><rt>さんしゅつ</rt></ruby>される<ruby><rb>原価</rb><rt>げんか</rt></ruby>"
+    ],
+    expJp: "<ruby><rb>成行原価</rb><rt>なりゆきげんか</rt></ruby>（<ruby><rb>見積原価</rb><rt>みつもりがんか</rt></ruby>）は<ruby><rb>現行</rb><rt>げんこう</rt></ruby>の<ruby><rb>技術</rb><rt>ぎじゅつ</rt></ruby>・<ruby><rb>条件</rb><rt>じょうけん</rt></ruby>で<ruby><rb>積</rb><rt>つ</rt></ruby>み<ruby><rb>上</rb><rt>あ</rt></ruby>げた<ruby><rb>原価</rb><rt>げんか</rt></ruby>。",
+    expVi: "Giá thành theo đà (成行原価) là giá thành ước tính dựa trên công nghệ hiện hành."
+  },
+  {
+    q: "<ruby><rb>製造原価</rb><rt>せいぞうげんか</rt></ruby>に<ruby><rb>関</rb><rt>かん</rt></ruby>する<ruby><rb>記述</rb><rt>きじゅつ</rt></ruby>として<ruby><rb>最</rb><rt>もっと</rt></ruby>も<ruby><rb>適切</rb><rt>てきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "<ruby><rb>製造原価</rb><rt>せいぞうげんか</rt></ruby>は、<ruby><rb>材料費</rb><rt>ざいりょうひ</rt></ruby>、<ruby><rb>労務費</rb><rt>ろうむひ</rt></ruby>、<ruby><rb>経費</rb><rt>けいひ</rt></ruby>からなる。",
+      "<ruby><rb>製造直接費</rb><rt>せいぞうちょくせつひ</rt></ruby>の<ruby><rb>中</rb><rt>なか</rt></ruby>に、<ruby><rb>一般管理費</rb><rt>いっぱんかんりひ</rt></ruby>が<ruby><rb>含</rb><rt>ふく</rt></ruby>まれる。",
+      "<ruby><rb>製造間接費</rb><rt>せいぞうかんせつひ</rt></ruby>は、<ruby><rb>製品</rb><rt>せいひん</rt></ruby>に<ruby><rb>直課</rb><rt>ちょっか</rt></ruby>する。",
+      "<ruby><rb>製造原価</rb><rt>せいぞうげんか</rt></ruby>に<ruby><rb>販売費及</rb><rt>はんばいひおよ</rt></ruby>び<ruby><rb>一般管理費</rb><rt>いっぱんかんりひ</rt></ruby>を<ruby><rb>加</rb><rt>くわ</rt></ruby>えることによって、<ruby><rb>販売価格</rb><rt>はんばいかかく</rt></ruby>が<ruby><rb>決</rb><rt>き</rt></ruby>まる。"
+    ],
+    expJp: "<ruby><rb>製造原価</rb><rt>せいぞうげんか</rt></ruby>は<ruby><rb>材料費</rb><rt>ざいりょうひ</rt></ruby>・<ruby><rb>労務費</rb><rt>ろうむひ</rt></ruby>・<ruby><rb>経費</rb><rt>けいひ</rt></ruby>の3<ruby><rb>要素</rb><rt>ようそ</rt></ruby>。",
+    expVi: "Giá thành sản xuất gồm chi phí nguyên vật liệu, nhân công và chi phí khác."
+  },
+  {
+    q: "<ruby><rb>原価計算</rb><rt>げんかけいさん</rt></ruby>に<ruby><rb>関</rb><rt>かん</rt></ruby>する<ruby><rb>記述</rb><rt>きじゅつ</rt></ruby>として<ruby><rb>最</rb><rt>もっと</rt></ruby>も<ruby><rb>不適切</rb><rt>ふてきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "<ruby><rb>実際原価計算</rb><rt>じっさいげんかけいさん</rt></ruby>は<ruby><rb>費目別計算</rb><rt>ひもくべつけいさん</rt></ruby>、<ruby><rb>部門別計算</rb><rt>ぶもんべつけいさん</rt></ruby>、<ruby><rb>製品別計算</rb><rt>せいひんべつけいさん</rt></ruby>という<ruby><rb>手順</rb><rt>てじゅん</rt></ruby>を<ruby><rb>踏</rb><rt>ふ</rt></ruby>んで<ruby><rb>行</rb><rt>おこな</rt></ruby>われる。",
+      "<ruby><rb>原価標準</rb><rt>げんかひょうじゅん</rt></ruby>とは、<ruby><rb>材料費</rb><rt>ざいりょうひ</rt></ruby>、<ruby><rb>労務費</rb><rt>ろうむひ</rt></ruby>、<ruby><rb>経費</rb><rt>けいひ</rt></ruby>の<ruby><rb>各原価項目</rb><rt>かくげんかこうもく</rt></ruby>に<ruby><rb>対</rb><rt>たい</rt></ruby>して<ruby><rb>設定</rb><rt>せってい</rt></ruby>された1<ruby><rb>単位当</rb><rt>たんいあ</rt></ruby>たりの<ruby><rb>標準的</rb><rt>ひょうじゅんてき</rt></ruby>な<ruby><rb>原価</rb><rt>げんか</rt></ruby>である。",
+      "<ruby><rb>単純総合原価計算</rb><rt>たんじゅんそうごうげんかけいさん</rt></ruby>とは、<ruby><rb>単一工程</rb><rt>たんいつこうてい</rt></ruby>で<ruby><rb>単一製品</rb><rt>たんいつせいひん</rt></ruby>を<ruby><rb>繰</rb><rt>く</rt></ruby>り返し<ruby><rb>製造</rb><rt>せいぞう</rt></ruby>する場合に<ruby><rb>適用</rb><rt>てきよう</rt></ruby>される。",
+      "<ruby><rb>直接材料費差異</rb><rt>ちょくせつざいりょうひさい</rt></ruby>は、<ruby><rb>価格差異</rb><rt>かかくさい</rt></ruby>と<ruby><rb>作業時間差異</rb><rt>さぎょうじかんさい</rt></ruby>の2つからなる。"
+    ],
+    expJp: "<ruby><rb>直接材料費差異</rb><rt>ちょくせつざいりょうひさい</rt></ruby>は<ruby><rb>価格差異</rb><rt>かかくさい</rt></ruby>と<ruby><rb>数量差異</rb><rt>すうりょうさい</rt></ruby>（<ruby><rb>作業時間差異</rb><rt>さぎょうじかんさい</rt></ruby>は<ruby><rb>直接労務費</rb><rt>ちょくせつろうむひ</rt></ruby>）。",
+    expVi: "Chênh lệch nguyên vật liệu trực tiếp gồm chênh lệch giá và lượng; chênh lệch thời gian thuộc nhân công."
+  },
+  {
+    q: "VEのアプローチによる<ruby><rb>原価低減</rb><rt>げんかていげん</rt></ruby>に<ruby><rb>関</rb><rt>かん</rt></ruby>する<ruby><rb>記述</rb><rt>きじゅつ</rt></ruby>として<ruby><rb>適切</rb><rt>てきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "<ruby><rb>製品設計</rb><rt>せいひんせっけい</rt></ruby>において、より<ruby><rb>安価</rb><rt>あんか</rt></ruby>な<ruby><rb>代替材料</rb><rt>だいたいざいりょう</rt></ruby>に<ruby><rb>変更</rb><rt>へんこう</rt></ruby>する。",
+      "<ruby><rb>生産管理</rb><rt>せいさんかんり</rt></ruby>において、<ruby><rb>手待</rb><rt>ても</rt></ruby>ち<ruby><rb>時間</rb><rt>じかん</rt></ruby>、<ruby><rb>段取時間</rb><rt>だんどりじかん</rt></ruby>等の<ruby><rb>時間</rb><rt>じかん</rt></ruby>を<ruby><rb>短縮</rb><rt>たんしゅく</rt></ruby>する。",
+      "<ruby><rb>品質管理</rb><rt>ひんしつかんり</rt></ruby>において、<ruby><rb>不適合品</rb><rt>ふてきごうひん</rt></ruby>の<ruby><rb>発生</rb><rt>はっせい</rt></ruby>を<ruby><rb>防止</rb><rt>ぼうし</rt></ruby>する。",
+      "<ruby><rb>在庫管理</rb><rt>ざいこかんり</rt></ruby>において、<ruby><rb>在庫</rb><rt>ざいこ</rt></ruby>を<ruby><rb>削減</rb><rt>さくげん</rt></ruby>する。"
+    ],
+    expJp: "VEは<ruby><rb>機能</rb><rt>きのう</rt></ruby>と<ruby><rb>設計</rb><rt>せっけい</rt></ruby>の<ruby><rb>見直</rb><rt>みなお</rt></ruby>しによる<ruby><rb>価値向上</rb><rt>かちこうじょう</rt></ruby>・<ruby><rb>原価低減</rb><rt>げんかていげん</rt></ruby>。",
+    expVi: "VE tập trung vào thiết kế/chức năng như đổi vật liệu thay thế rẻ hơn mà vẫn đảm bảo chức năng."
+  },
+  {
+    q: "<ruby><rb>搬出</rb><rt>はんしゅつ</rt></ruby>や<ruby><rb>納入時</rb><rt>のうにゅうじ</rt></ruby>のトラブルによる<ruby><rb>納期遅</rb><rt>のうきおく</rt></ruby>れを<ruby><rb>防止</rb><rt>ぼうし</rt></ruby>するための<ruby><rb>記述</rb><rt>きじゅつ</rt></ruby>として<ruby><rb>不適切</rb><rt>ふてきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "<ruby><rb>搬出</rb><rt>はんしゅつ</rt></ruby>や<ruby><rb>搬入時</rb><rt>はんにゅうじ</rt></ruby>に<ruby><rb>完成品</rb><rt>かんせいひん</rt></ruby>に<ruby><rb>傷</rb><rt>きず</rt></ruby>が<ruby><rb>付</rb><rt>つ</rt></ruby>かない様に、<ruby><rb>包装</rb><rt>ほうそう</rt></ruby>・<ruby><rb>梱包</rb><rt>こんぽう</rt></ruby>などを<ruby><rb>工夫</rb><rt>くふう</rt></ruby>する。",
+      "<ruby><rb>搬出</rb><rt>はんしゅつ</rt></ruby>や<ruby><rb>搬入時</rb><rt>はんにゅうじ</rt></ruby>の<ruby><rb>運搬作業</rb><rt>うんぱんさぎょう</rt></ruby>をマニュアル<ruby><rb>化</rb><rt>か</rt></ruby>して、<ruby><rb>作業</rb><rt>さぎょう</rt></ruby>の<ruby><rb>標準化</rb><rt>ひょうじゅんか</rt></ruby>を<ruby><rb>図</rb><rt>はか</rt></ruby>る。",
+      "<ruby><rb>受注</rb><rt>じゅちゅう</rt></ruby>や<ruby><rb>契約</rb><rt>けいやく</rt></ruby>した<ruby><rb>際</rb><rt>さい</rt></ruby>に、<ruby><rb>完成品</rb><rt>かんせいひん</rt></ruby>の<ruby><rb>納入先</rb><rt>のうにゅうさき</rt></ruby>や<ruby><rb>担当者名</rb><rt>たんとうしゃめい</rt></ruby>を<ruby><rb>社内</rb><rt>しゃない</rt></ruby>で<ruby><rb>共通管理</rb><rt>きょうつうかんり</rt></ruby>する。",
+      "<ruby><rb>道路</rb><rt>どうろ</rt></ruby>が<ruby><rb>混雑</rb><rt>こんざつ</rt></ruby>している時は、<ruby><rb>搬送時間</rb><rt>はんそうじかん</rt></ruby>にバラツキが<ruby><rb>生</rb><rt>う</rt></ruby>まれるので、<ruby><rb>搬送</rb><rt>はんそう</rt></ruby>ルートは<ruby><rb>運転手</rb><rt>うんてんしゅ</rt></ruby>の<ruby><rb>判断</rb><rt>はんだん</rt></ruby>に<ruby><rb>任</rb><rt>まか</rt></ruby>せる。"
+    ],
+    expJp: "<ruby><rb>搬送</rb><rt>はんそう</rt></ruby>ルートや<ruby><rb>代替案</rb><rt>だいたいあん</rt></ruby>は<ruby><rb>組織的</rb><rt>そしきてき</rt></ruby>に<ruby><rb>管理</rb><rt>かんり</rt></ruby>・<ruby><rb>共有</rb><rt>きょうゆう</rt></ruby>すべき。",
+    expVi: "Tuyến vận chuyển cần quản lý và phối hợp thống nhất, không giao phó hoàn toàn ngẫu hứng cho tài xế."
+  },
+  {
+    q: "<ruby><rb>遅延</rb><rt>ちえん</rt></ruby>の<ruby><rb>対策</rb><rt>たいさく</rt></ruby>に<ruby><rb>関</rb><rt>かん</rt></ruby>する<ruby><rb>記述</rb><rt>きじゅつ</rt></ruby>として<ruby><rb>不適切</rb><rt>ふてきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "<ruby><rb>受注生産</rb><rt>じゅちゅうせいさん</rt></ruby>において、<ruby><rb>納期遅</rb><rt>のうきおく</rt></ruby>れが<ruby><rb>頻発</rb><rt>ひんぱつ</rt></ruby>している<ruby><rb>場合</rb><rt>ばあい</rt></ruby>、<ruby><rb>納期見積</rb><rt>のうきみつも</rt></ruby>り<ruby><rb>方法</rb><rt>ほうほう</rt></ruby>の<ruby><rb>改善</rb><rt>かいぜん</rt></ruby>は、1つの<ruby><rb>方策</rb><rt>ほうさく</rt></ruby>である。",
+      "<ruby><rb>機械</rb><rt>きかい</rt></ruby>や<ruby><rb>設備</rb><rt>せつび</rt></ruby>を<ruby><rb>新規</rb><rt>しんき</rt></ruby>に<ruby><rb>設置</rb><rt>せっち</rt></ruby>する時に、<ruby><rb>発生</rb><rt>はっせい</rt></ruby>する<ruby><rb>遅延</rb><rt>ちえん</rt></ruby>の<ruby><rb>場合</rb><rt>ばあい</rt></ruby>は、<ruby><rb>原因</rb><rt>げんいん</rt></ruby>の<ruby><rb>追究</rb><rt>ついきゅう</rt></ruby>に<ruby><rb>手間取</rb><rt>てまど</rt></ruby>ることがある。",
+      "<ruby><rb>納期遅延</rb><rt>のうきちえん</rt></ruby>は、できるだけ<ruby><rb>下流工程</rb><rt>かりゅうこうてい</rt></ruby>で<ruby><rb>発見</rb><rt>はっけん</rt></ruby>できるようにする。",
+      "<ruby><rb>時間</rb><rt>じかん</rt></ruby>や<ruby><rb>費用</rb><rt>ひよう</rt></ruby>を<ruby><rb>考慮</rb><rt>こうりょ</rt></ruby>して、<ruby><rb>遅延対策</rb><rt>ちえんたいさく</rt></ruby>の<ruby><rb>優先順位</rb><rt>ゆうせんじゅんい</rt></ruby>を<ruby><rb>決定</rb><rt>けってい</rt></ruby>する。"
+    ],
+    expJp: "<ruby><rb>遅延</rb><rt>ちえん</rt></ruby>や<ruby><rb>異常</rb><rt>いじょう</rt></ruby>はできるだけ<ruby><rb>上流工程</rb><rt>じょうりゅうこうてい</rt></ruby>で<ruby><rb>早期発見</rb><rt>そうきはっけん</rt></ruby>する。",
+    expVi: "Cần phát hiện sớm ở công đoạn thượng nguồn, không phải chờ đến hạ nguồn."
+  },
+  {
+    q: "<ruby><rb>資材</rb><rt>しざい</rt></ruby>・<ruby><rb>在庫</rb><rt>ざいこ</rt></ruby>・<ruby><rb>物流</rb><rt>ぶつりゅう</rt></ruby>における<ruby><rb>目</rb><rt>め</rt></ruby>で<ruby><rb>見</rb><rt>み</rt></ruby>る<ruby><rb>管理</rb><rt>かんり</rt></ruby>に<ruby><rb>関</rb><rt>かん</rt></ruby>する<ruby><rb>記述</rb><rt>きじゅつ</rt></ruby>として<ruby><rb>不適切</rb><rt>ふてきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "<ruby><rb>適正在庫量</rb><rt>てきせいざいこりょう</rt></ruby>に<ruby><rb>対</rb><rt>たい</rt></ruby>する<ruby><rb>過不足</rb><rt>かふそく</rt></ruby>をグラフ<ruby><rb>化</rb><rt>か</rt></ruby>する。",
+      "<ruby><rb>流動数曲線</rb><rt>りゅうどうすうきょくせん</rt></ruby>によって<ruby><rb>工程間</rb><rt>こうていかん</rt></ruby>の<ruby><rb>仕掛品</rb><rt>しかかりひん</rt></ruby>の<ruby><rb>数量</rb><rt>すうりょう</rt></ruby>を<ruby><rb>目</rb><rt>め</rt></ruby>でみる。",
+      "<ruby><rb>基準</rb><rt>きじゅん</rt></ruby>と<ruby><rb>実績</rb><rt>じっせき</rt></ruby>との<ruby><rb>差異</rb><rt>さい</rt></ruby>を<ruby><rb>表</rb><rt>あらわ</rt></ruby>す<ruby><rb>表示盤</rb><rt>ひょうじばん</rt></ruby>を<ruby><rb>設置</rb><rt>せっち</rt></ruby>する。",
+      "<ruby><rb>保管</rb><rt>ほかん</rt></ruby>する<ruby><rb>資材数量</rb><rt>しざいすうりょう</rt></ruby>を、<ruby><rb>担当者</rb><rt>たんとうしゃ</rt></ruby>が<ruby><rb>現物</rb><rt>げんぴん</rt></ruby>を<ruby><rb>見</rb><rt>み</rt></ruby>て、<ruby><rb>数</rb><rt>かぞ</rt></ruby>えながら<ruby><rb>管理</rb><rt>かんり</rt></ruby>する。"
+    ],
+    expJp: "<ruby><rb>目</rb><rt>め</rt></ruby>で<ruby><rb>見</rb><rt>み</rt></ruby>る<ruby><rb>管理</rb><rt>かんり</rt></ruby>は<ruby><rb>異常</rb><rt>いじょう</rt></ruby>や<ruby><rb>過不足</rb><rt>かふそく</rt></ruby>を<ruby><rb>一目で識別</rb><rt>ひとめでしきべつ</rt></ruby>できる<ruby><rb>仕組</rb><rt>しく</rt></ruby>みであり、<ruby><rb>単</rb><rt>たん</rt></ruby>なる<ruby><rb>手作業</rb><rt>てさぎょう</rt></ruby>の<ruby><rb>数</rb><rt>かぞ</rt></ruby>え<ruby><rb>込</rb><rt>こ</rt></ruby>みではない。",
+    expVi: "Quản lý trực quan là cơ chế nhận diện bất thường tức thì, không chỉ là đếm thủ công."
+  },
+  {
+    q: "<ruby><rb>労働災害発生</rb><rt>ろうどうさいがいはっせい</rt></ruby>の<ruby><rb>仕組</rb><rt>しく</rt></ruby>み<ruby><rb>及</rb><rt>およ</rt></ruby>びその<ruby><rb>対策</rb><rt>たいさく</rt></ruby>に<ruby><rb>関</rb><rt>かん</rt></ruby>する<ruby><rb>記述</rb><rt>きじゅつ</rt></ruby>として<ruby><rb>不適切</rb><rt>ふてきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "<ruby><rb>労働災害要因</rb><rt>ろうどうさいがいよういん</rt></ruby>の<ruby><rb>分析</rb><rt>ぶんせき</rt></ruby>は、まず<ruby><rb>災害</rb><rt>さいがい</rt></ruby>に<ruby><rb>至</rb><rt>いた</rt></ruby>った<ruby><rb>直接要因</rb><rt>ちょくせつよういん</rt></ruby>を<ruby><rb>特定</rb><rt>とくてい</rt></ruby>し、<ruby><rb>次</rb><rt>つぎ</rt></ruby>に、<ruby><rb>間接要因</rb><rt>かんせつよういん</rt></ruby>まで<ruby><rb>掘</rb><rt>ほ</rt></ruby>り<ruby><rb>下</rb><rt>さ</rt></ruby>げることが<ruby><rb>大切</rb><rt>たいせつ</rt></ruby>である。",
+      "<ruby><rb>足場板</rb><rt>あしばいた</rt></ruby>が<ruby><rb>破損</rb><rt>はそん</rt></ruby>していたとか、てすりがなかったなど、<ruby><rb>物</rb><rt>もの</rt></ruby>の<ruby><rb>面</rb><rt>めん</rt></ruby>での<ruby><rb>災害要因</rb><rt>さいがいよういん</rt></ruby>を<ruby><rb>不安全状態</rb><rt>ふあんぜんじょうたい</rt></ruby>という。",
+      "ちょっとだから<ruby><rb>安全帯</rb><rt>あんぜんたい</rt></ruby>を<ruby><rb>着用</rb><rt>ちゃくよう</rt></ruby>しなかったなど、<ruby><rb>人</rb><rt>ひと</rt></ruby>の<ruby><rb>面</rb><rt>めん</rt></ruby>での<ruby><rb>災害要因</rb><rt>さいがいよういん</rt></ruby>を<ruby><rb>不安全行動</rb><rt>ふあんぜんこうどう</rt></ruby>という。",
+      "<ruby><rb>労働災害</rb><rt>ろうどうさいがい</rt></ruby>は<ruby><rb>不安全行動</rb><rt>ふあんぜんこうどう</rt></ruby>のみに<ruby><rb>起因</rb><rt>きいん</rt></ruby>するものが<ruby><rb>大部分</rb><rt>だいぶぶん</rt></ruby>であり、<ruby><rb>不安全状態</rb><rt>ふあんぜんじょうたい</rt></ruby>よりも<ruby><rb>不安全行動</rb><rt>ふあんぜんこうどう</rt></ruby>を<ruby><rb>優先</rb><rt>ゆうせん</rt></ruby>し<ruby><rb>対策</rb><rt>たいさく</rt></ruby>をする。"
+    ],
+    expJp: "<ruby><rb>設備</rb><rt>せつび</rt></ruby>・<ruby><rb>環境</rb><rt>かんきょう</rt></ruby>の<ruby><rb>本質安全化</rb><rt>ほんしつあんぜんか</rt></ruby>（<ruby><rb>不安全状態</rb><rt>ふあんぜんじょうたい</rt></ruby>の<ruby><rb>排除</rb><rt>はいじょ</rt></ruby>）と<ruby><rb>行動対策</rb><rt>こうどうたいさく</rt></ruby>を<ruby><rb>両輪</rb><rt>りょうりん</rt></ruby>で<ruby><rb>進</rb><rt>すす</rt></ruby>める。",
+    expVi: "Phải xử lý cả điều kiện mất an toàn và hành vi mất an toàn, không chỉ đổ lỗi cho hành vi."
+  },
+  {
+    q: "3S(<ruby><rb>整理</rb><rt>せいり</rt></ruby>・<ruby><rb>整頓</rb><rt>せいとん</rt></ruby>・<ruby><rb>清掃</rb><rt>せいそう</rt></ruby>)<ruby><rb>活動</rb><rt>かつどう</rt></ruby>に<ruby><rb>関</rb><rt>かん</rt></ruby>する<ruby><rb>記述</rb><rt>きじゅつ</rt></ruby>として<ruby><rb>不適切</rb><rt>ふてきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "3S<ruby><rb>活動</rb><rt>かつどう</rt></ruby>はすべての<ruby><rb>仕事</rb><rt>しごと</rt></ruby>の<ruby><rb>基本</rb><rt>きほん</rt></ruby>をなすものとして、<ruby><rb>多</rb><rt>おお</rt></ruby>くの<ruby><rb>企業</rb><rt>きぎょう</rt></ruby>で<ruby><rb>導入</rb><rt>どうにゅう</rt></ruby>されている。",
+      "<ruby><rb>活動推進</rb><rt>かつどうすいしん</rt></ruby>に<ruby><rb>際</rb><rt>さい</rt></ruby>してはそれぞれの<ruby><rb>言葉</rb><rt>ことば</rt></ruby>の<ruby><rb>意味</rb><rt>いみ</rt></ruby>を<ruby><rb>理解</rb><rt>りかい</rt></ruby>し、<ruby><rb>推進計画</rb><rt>すいしんけいかく</rt></ruby>を<ruby><rb>立案</rb><rt>りつあん</rt></ruby>して<ruby><rb>取</rb><rt>と</rt></ruby>り<ruby><rb>組</rb><rt>く</rt></ruby>むことが<ruby><rb>必要</rb><rt>ひつよう</rt></ruby>である。",
+      "<ruby><rb>進</rb><rt>すす</rt></ruby>め<ruby><rb>方</rb><rt>かた</rt></ruby>としては、まず<ruby><rb>清掃</rb><rt>せいそう</rt></ruby>から<ruby><rb>着手</rb><rt>ちゃくしゅ</rt></ruby>し、<ruby><rb>次</rb><rt>つぎ</rt></ruby>に<ruby><rb>整理</rb><rt>せいり</rt></ruby>・<ruby><rb>整頓</rb><rt>せいとん</rt></ruby>に<ruby><rb>進</rb><rt>すす</rt></ruby>むという<ruby><rb>流</rb><rt>なが</rt></ruby>れが<ruby><rb>効率的</rb><rt>こうりつてき</rt></ruby>である。",
+      "3S<ruby><rb>活動</rb><rt>かつどう</rt></ruby>は<ruby><rb>直接的</rb><rt>ちょくせつてき</rt></ruby>な<ruby><rb>効果</rb><rt>こうか</rt></ruby>と<ruby><rb>合</rb><rt>あ</rt></ruby>わせ、ムダに<ruby><rb>気</rb><rt>き</rt></ruby>付く<ruby><rb>人</rb><rt>ひと</rt></ruby>づくりをも<ruby><rb>考慮</rb><rt>こうりょ</rt></ruby>して<ruby><rb>進</rb><rt>すす</rt></ruby>めるとよい。"
+    ],
+    expJp: "<ruby><rb>基本</rb><rt>きほん</rt></ruby>は<ruby><rb>整理</rb><rt>せいり</rt></ruby>→<ruby><rb>整頓</rb><rt>せいとん</rt></ruby>→<ruby><rb>清掃</rb><rt>せいそう</rt></ruby>の<ruby><rb>順</rb><rt>じゅん</rt></ruby>。",
+    expVi: "Thứ tự cơ bản là Sàng lọc (整理) → Sắp xếp (整頓) → Sạch sẽ (清掃)."
+  },
+  {
+    q: "<ruby><rb>環境管理</rb><rt>かんきょうかんり</rt></ruby>について、<ruby><rb>以下</rb><rt>いか</rt></ruby>の<ruby><rb>枠組</rb><rt>わくぐ</rt></ruby>みで<ruby><rb>行</rb><rt>おこな</rt></ruby>う<ruby><rb>活動</rb><rt>かつどう</rt></ruby>として<ruby><rb>適切</rb><rt>てきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    sub: "①<ruby><rb>災害</rb><rt>さいがい</rt></ruby>の<ruby><rb>防止</rb><rt>ぼうし</rt></ruby>　②<ruby><rb>必要箇所</rb><rt>ひつようかしょ</rt></ruby>への<ruby><rb>連絡</rb><rt>れんらく</rt></ruby>・<ruby><rb>動員</rb><rt>どういん</rt></ruby>　③<ruby><rb>応急処置</rb><rt>おうきゅうしょち</rt></ruby>　④<ruby><rb>原因</rb><rt>げんいん</rt></ruby>の<ruby><rb>究明</rb><rt>きゅうめい</rt></ruby>　⑤<ruby><rb>再発防止</rb><rt>さいはつぼうし</rt></ruby>",
+    options: [
+      "<ruby><rb>汚染</rb><rt>おせん</rt></ruby>のレベルを<ruby><rb>改善</rb><rt>かいぜん</rt></ruby>するとき",
+      "<ruby><rb>水準</rb><rt>すいじゅん</rt></ruby>を<ruby><rb>維持</rb><rt>いじ</rt></ruby>するとき",
+      "<ruby><rb>緊急事態</rb><rt>きんきゅうじたい</rt></ruby>に<ruby><rb>対応</rb><rt>たいおう</rt></ruby>するとき",
+      "<ruby><rb>企業</rb><rt>きぎょう</rt></ruby>として<ruby><rb>行</rb><rt>おこな</rt></ruby>うべき<ruby><rb>環境課題</rb><rt>かんきょうかだい</rt></ruby>を<ruby><rb>見出</rb><rt>みいだ</rt></ruby>すとき"
+    ],
+    expJp: "<ruby><rb>連絡</rb><rt>れんらく</rt></ruby>・<ruby><rb>動員</rb><rt>どういん</rt></ruby>、<ruby><rb>応急処置</rb><rt>おうきゅうしょち</rt></ruby>、<ruby><rb>再発防止</rb><rt>さいはつぼうし</rt></ruby>は<ruby><rb>緊急事態対応</rb><rt>きんきゅうじたいtaiおう</rt></ruby>の<ruby><rb>枠組</rb><rt>わくぐ</rt></ruby>み。",
+    expVi: "Các bước ①–⑤ là khung ứng phó tình huống khẩn cấp."
+  },
+  {
+    q: "<ruby><rb>大気汚染</rb><rt>たいきおせん</rt></ruby>とその<ruby><rb>対策</rb><rt>たいさく</rt></ruby>に<ruby><rb>関</rb><rt>かん</rt></ruby>する<ruby><rb>記述</rb><rt>きじゅつ</rt></ruby>として<ruby><rb>不適切</rb><rt>ふてきせつ</rt></ruby>なものは、<ruby><rb>次</rb><rt>つぎ</rt></ruby>のうちどれか。",
+    options: [
+      "<ruby><rb>窒素酸化物</rb><rt>ちっそさんかぶつ</rt></ruby>の<ruby><rb>対策</rb><rt>たいさく</rt></ruby>として、ボイラーなどの<ruby><rb>燃焼装置</rb><rt>ねんしょうそうち</rt></ruby>では<ruby><rb>電気集</rb><rt>でんきしゅう</rt></ruby>じん<ruby><rb>装置</rb><rt>そうち</rt></ruby>や、ろ<ruby><rb>過集</rb><rt>かしゅう</rt></ruby>じん<ruby><rb>装置</rb><rt>そうち</rt></ruby>が<ruby><rb>採用</rb><rt>さいよう</rt></ruby>されている。",
+      "<ruby><rb>特定粉</rb><rt>とくていふん</rt></ruby>じん<ruby><rb>発生施設</rb><rt>はっせいしせつ</rt></ruby>の<ruby><rb>規制対象</rb><rt>きせいたいしょう</rt></ruby>はアスベストである。",
+      "<ruby><rb>揮発性有機化合物</rb><rt>きはつせいゆうきかごうぶつ</rt></ruby>(VOC)は、<ruby><rb>塗装</rb><rt>とそう</rt></ruby>を<ruby><rb>行</rb><rt>おこな</rt></ruby>う<ruby><rb>工場</rb><rt>こうじょう</rt></ruby>や<ruby><rb>印刷所</rb><rt>いんさつじょ</rt></ruby>などが<ruby><rb>規制対象</rb><rt>きせいたいしょう</rt></ruby>となっている。",
+      "<ruby><rb>自動車排</rb><rt>じどうしゃはい</rt></ruby>ガスに<ruby><rb>対</rb><rt>たい</rt></ruby>しては、<ruby><rb>大都市地域</rb><rt>だいとしちいき</rt></ruby>の<ruby><rb>大気汚染改善</rb><rt>たいきおせんかいぜん</rt></ruby>のため、<ruby><rb>法律</rb><rt>ほうりつ</rt></ruby>により<ruby><rb>制限</rb><rt>せいげん</rt></ruby>している。"
+    ],
+    expJp: "<ruby><rb>電気集</rb><rt>でんきしゅう</rt></ruby>じん・ろ<ruby><rb>過集</rb><rt>かしゅう</rt></ruby>じんは<ruby><rb>ばいじん</rb><rt>ばいじん</rt></ruby>（<ruby><rb>粒子状物質</rb><rt>りゅうしじょうぶっしつ</rt></ruby>）<ruby><rb>対策</rb><rt>たいさく</rt></ruby>であり、NOxは<ruby><rb>燃焼改善</rb><rt>ねんしょうかんぜん</rt></ruby>や<ruby><rb>排煙脱硝</rb><rt>はいえんだっしょう</rt></ruby>。",
+    expVi: "Lọc bụi tĩnh điện/túi lọc xử lý bụi hạt, không phải biện pháp đặc trưng cho NOx."
+  }
+];
+
+function fisherYates(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function buildState(opts = {}) {
+  const qOrder = opts.qOrder || QUESTIONS_FURI.map((_, i) => i);
+  const optOrders = opts.optOrders || {};
+  return qOrder.map((origIdx) => {
+    const src = QUESTIONS_FURI[origIdx];
+    const correctOptionId = LABEL_TO_ID[EXACT_ANSWER_LABELS[origIdx]];
+    const order = Array.isArray(optOrders[origIdx]) && optOrders[origIdx].length === 4
+      ? optOrders[origIdx]
+      : (opts.shuffleOpts ? fisherYates([0, 1, 2, 3]) : [0, 1, 2, 3]);
+    return {
+      origIdx,
+      examNum: origIdx + 1,
+      answerLabel: EXACT_ANSWER_LABELS[origIdx],
+      correctOptionId,
+      q: src.q,
+      sub: src.sub || '',
+      options: src.options,
+      optOrder: order,
+      expJp: src.expJp,
+      expVi: src.expVi
+    };
+  });
+}
+
+let quizItems = [];
+let userAnswers = {};
+let bookmarks = {};
+let furiOn = true;
+let darkTheme = false;
+let instantCheck = false;
+let gradedOnce = false;
+let paused = false;
+let currentFilter = 'all';
+let secondsLeft = 110 * 60;
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function saveState() {
+  try {
+    const optOrders = {};
+    quizItems.forEach((it) => { optOrders[it.origIdx] = it.optOrder; });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      qOrder: quizItems.map((it) => it.origIdx),
+      optOrders,
+      userAnswers,
+      bookmarks,
+      furiOn,
+      darkTheme,
+      instantCheck,
+      gradedOnce,
+      paused,
+      currentFilter,
+      secondsLeft
+    }));
+  } catch (e) {}
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  container.innerHTML = quizItems.map((item) => {
+    const subHtml = item.sub ? `<div class="q-sub">${item.sub}</div>` : '';
+    const selectedOptId = userAnswers[item.origIdx];
+    const optsHtml = item.optOrder.map((optId, dispIdx) => {
+      const checked = selectedOptId === optId ? 'checked' : '';
+      let stateCls = '';
+      if (gradedOnce || instantCheck) {
+        if (selectedOptId !== undefined) {
+          if (optId === item.correctOptionId) stateCls = ' ans-correct';
+          else if (selectedOptId === optId) stateCls = ' ans-wrong';
+        } else if (gradedOnce && optId === item.correctOptionId) {
+          stateCls = ' ans-correct';
+        }
+      }
+      return `
+        <label class="opt-label${stateCls}" id="lbl_${item.origIdx}_${optId}">
+          <input type="radio" name="q_${item.origIdx}" value="${optId}" ${checked} onchange="onSelectOption(${item.origIdx}, ${optId})">
+          <span class="opt-badge">${DISPLAY_LABELS[dispIdx]}</span>
+          <span>${item.options[optId]}</span>
+        </label>
+      `;
+    }).join('');
+
+    let cardCls = '';
+    let fbHtml = '';
+    const showFb = gradedOnce || (instantCheck && selectedOptId !== undefined);
+    if (showFb) {
+      if (selectedOptId === item.correctOptionId) {
+        cardCls = ' is-correct';
+        fbHtml = `<div class="feedback" style="display:block;color:#0e9f6e;">〇 Đúng! (+2.5 điểm) ／ <ruby><rb>正解</rb><rt>せいかい</rt></ruby> (${item.answerLabel})</div>`;
+      } else {
+        cardCls = ' is-wrong';
+        fbHtml = `<div class="feedback" style="display:block;color:#dc2626;">✕ Sai ／ <ruby><rb>正解</rb><rt>せいかい</rt></ruby>: ${item.answerLabel}</div>`;
+      }
+    }
+
+    const bmActive = bookmarks[item.origIdx] ? ' active' : '';
+    const bmText = bookmarks[item.origIdx] ? '★ Lưu' : '☆ Lưu';
+    const showExp = gradedOnce || (instantCheck && selectedOptId !== undefined);
+
+    return `
+      <div class="q-card${cardCls}" id="card_${item.origIdx}">
+        <div class="q-header">
+          <div class="q-title"><span class="q-num"><ruby><rb>問題</rb><rt>もんだい</rt></ruby> ${item.examNum}</span>${item.q}</div>
+          <button type="button" class="bm-btn${bmActive}" id="bm_${item.origIdx}" onclick="toggleBookmark(${item.origIdx})">${bmText}</button>
+        </div>
+        ${subHtml}
+        <div class="options">${optsHtml}</div>
+        ${fbHtml}
+        <div class="explanation${showExp ? ' show' : ''}" id="exp_${item.origIdx}">
+          <div class="exp-header"><ruby><rb>解説</rb><rt>かいせつ</rt></ruby>・Giải thích (<ruby><rb>正解</rb><rt>せいかい</rt></ruby>: ${item.answerLabel})</div>
+          <div>${item.expJp}</div>
+          <div class="exp-vi">${item.expVi}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  document.body.classList.toggle('no-furi', !furiOn);
+  document.body.classList.toggle('theme-dark', darkTheme);
+  updatePaletteAndProgress();
+  applyFilter();
+}
+
+function onSelectOption(origIdx, optId) {
+  userAnswers[origIdx] = optId;
+  if (instantCheck) {
+    renderQuiz();
+  } else {
+    updatePaletteAndProgress();
+    applyFilter();
+  }
+  saveState();
+}
+
+function toggleBookmark(origIdx) {
+  bookmarks[origIdx] = !bookmarks[origIdx];
+  renderQuiz();
+  saveState();
+}
+
+function updatePaletteAndProgress() {
+  const pal = document.getElementById('palette');
+  let answeredCount = 0;
+  pal.innerHTML = quizItems.map((item) => {
+    const sel = userAnswers[item.origIdx];
+    if (sel !== undefined) answeredCount++;
+    const cls = ['pal-btn'];
+    if (bookmarks[item.origIdx]) cls.push('bookmarked');
+    if (gradedOnce || (instantCheck && sel !== undefined)) {
+      if (sel === item.correctOptionId) cls.push('correct');
+      else cls.push('wrong');
+    } else if (sel !== undefined) {
+      cls.push('answered');
+    }
+    return `<button type="button" class="${cls.join(' ')}" onclick="scrollToCard(${item.origIdx})">${item.examNum}</button>`;
+  }).join('');
+  document.getElementById('progressText').innerHTML = `<strong>Đã làm:</strong> ${answeredCount} / 40 câu`;
+}
+
+function scrollToCard(origIdx) {
+  const el = document.getElementById(`card_${origIdx}`);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function setFilter(mode) {
+  currentFilter = mode;
+  ['all', 'unanswered', 'correct', 'wrong', 'bookmarked'].forEach((m) => {
+    const btn = document.getElementById(`flt_${m}`);
+    if (btn) btn.classList.toggle('active', m === mode);
+  });
+  applyFilter();
+  saveState();
+}
+
+function applyFilter() {
+  quizItems.forEach((item) => {
+    const card = document.getElementById(`card_${item.origIdx}`);
+    if (!card) return;
+    const sel = userAnswers[item.origIdx];
+    let show = true;
+    if (currentFilter === 'unanswered') show = sel === undefined;
+    if (currentFilter === 'correct') show = (gradedOnce || instantCheck) && sel !== undefined && sel === item.correctOptionId;
+    if (currentFilter === 'wrong') show = (gradedOnce || instantCheck) && sel !== undefined && sel !== item.correctOptionId;
+    if (currentFilter === 'bookmarked') show = Boolean(bookmarks[item.origIdx]);
+    card.classList.toggle('hidden-by-filter', !show);
+  });
+}
+
+function gradeQuiz() {
+  gradedOnce = true;
+  let correct = 0;
+  quizItems.forEach((item) => { if (userAnswers[item.origIdx] === item.correctOptionId) correct++; });
+  const score = correct * 2.5;
+  const pct = ((correct / 40) * 100).toFixed(1);
+  document.getElementById('headerScore').textContent = `Điểm: ${score} / 100`;
+  document.getElementById('scoreText').textContent = `${score} / 100 点 (${pct}%)`;
+  document.getElementById('detailText').textContent = `Đúng ${correct} / 40 câu (H29後-042B01 3級 生産管理オペレーション)`;
+  document.getElementById('passBadge').innerHTML = score >= 70
+    ? '<span class="badge-pass">ĐẠT / 合格 (≥ 70点)</span>'
+    : '<span class="badge-fail">CHƯA ĐẠT / 不合格 (&lt; 70点)</span>';
+  document.getElementById('resultBox').style.display = 'block';
+  renderQuiz();
+  saveState();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function shuffleOptionsOnly() {
+  const qOrder = quizItems.map((it) => it.origIdx);
+  const optOrders = {};
+  quizItems.forEach((it) => { optOrders[it.origIdx] = fisherYates([0, 1, 2, 3]); });
+  gradedOnce = false;
+  document.getElementById('resultBox').style.display = 'none';
+  document.getElementById('headerScore').textContent = 'Điểm: -- / 100';
+  quizItems = buildState({ qOrder, optOrders });
+  renderQuiz();
+  saveState();
+  showToast('Đã xáo đáp án (Fisher-Yates)');
+}
+
+function shuffleQuestions() {
+  const qOrder = fisherYates(quizItems.map((it) => it.origIdx));
+  const optOrders = {};
+  quizItems.forEach((it) => { optOrders[it.origIdx] = it.optOrder; });
+  quizItems = buildState({ qOrder, optOrders });
+  renderQuiz();
+  saveState();
+  showToast('Đã xáo câu hỏi');
+}
+
+function toggleFuri() {
+  furiOn = !furiOn;
+  document.body.classList.toggle('no-furi', !furiOn);
+  const btn = document.getElementById('furiBtn');
+  btn.textContent = `Bật/Tắt Furi: ${furiOn ? 'ON' : 'OFF'}`;
+  btn.classList.toggle('btn-active', furiOn);
+  saveState();
+}
+
+function toggleTheme() {
+  darkTheme = !darkTheme;
+  document.body.classList.toggle('theme-dark', darkTheme);
+  const btn = document.getElementById('themeBtn');
+  btn.textContent = `Theme: ${darkTheme ? 'Dark' : 'Light'}`;
+  saveState();
+}
+
+function toggleInstantCheck() {
+  instantCheck = !instantCheck;
+  const btn = document.getElementById('instantBtn');
+  btn.textContent = `Chấm ngay: ${instantCheck ? 'ON' : 'OFF'}`;
+  btn.classList.toggle('btn-active', instantCheck);
+  renderQuiz();
+  saveState();
+}
+
+function togglePause() {
+  paused = !paused;
+  const btn = document.getElementById('pauseBtn');
+  btn.textContent = paused ? 'Tiếp tục' : 'Tạm dừng';
+  btn.classList.toggle('btn-active', paused);
+  saveState();
+}
+
+function exportResultJSON() {
+  let correct = 0;
+  const items = QUESTIONS_FURI.map((_, origIdx) => {
+    const chosen = userAnswers[origIdx];
+    const correctId = LABEL_TO_ID[EXACT_ANSWER_LABELS[origIdx]];
+    const isCorrect = chosen === correctId;
+    if (isCorrect) correct++;
+    return {
+      question: origIdx + 1,
+      chosenOptionId: chosen ?? null,
+      correctOptionId: correctId,
+      correctLabel: EXACT_ANSWER_LABELS[origIdx],
+      isCorrect,
+      bookmarked: Boolean(bookmarks[origIdx])
+    };
+  });
+  const payload = {
+    storageKey: STORAGE_KEY,
+    exam: 'H29後-042B01 3級 生産管理オペレーション',
+    correctCount: correct,
+    score: correct * 2.5,
+    passThreshold: 70,
+    passed: correct * 2.5 >= 70,
+    secondsLeft,
+    items
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'qlsx-h29go-ope-3-furi-result.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('Đã xuất kết quả JSON');
+}
+
+function resetQuiz() {
+  localStorage.removeItem(STORAGE_KEY);
+  userAnswers = {};
+  bookmarks = {};
+  gradedOnce = false;
+  paused = false;
+  secondsLeft = 110 * 60;
+  document.getElementById('pauseBtn').textContent = 'Tạm dừng';
+  document.getElementById('pauseBtn').classList.remove('btn-active');
+  document.getElementById('resultBox').style.display = 'none';
+  document.getElementById('headerScore').textContent = 'Điểm: -- / 100';
+  quizItems = buildState({ shuffleOpts: true });
+  setFilter('all');
+  renderQuiz();
+  renderTimer();
+  showToast('Đã làm lại từ đầu');
+}
+
+function renderTimer() {
+  const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+  const s = String(secondsLeft % 60).padStart(2, '0');
+  document.getElementById('timer').textContent = `${m}:${s}`;
+}
+
+const saved = loadState();
+if (saved) {
+  userAnswers = saved.userAnswers || {};
+  bookmarks = saved.bookmarks || {};
+  furiOn = typeof saved.furiOn === 'boolean' ? saved.furiOn : true;
+  darkTheme = Boolean(saved.darkTheme);
+  instantCheck = Boolean(saved.instantCheck);
+  gradedOnce = Boolean(saved.gradedOnce);
+  paused = Boolean(saved.paused);
+  currentFilter = saved.currentFilter || 'all';
+  secondsLeft = typeof saved.secondsLeft === 'number' ? saved.secondsLeft : 110 * 60;
+  quizItems = buildState({ qOrder: saved.qOrder, optOrders: saved.optOrders });
+} else {
+  quizItems = buildState({ shuffleOpts: false });
+}
+
+const furiBtnEl = document.getElementById('furiBtn');
+furiBtnEl.textContent = `Bật/Tắt Furi: ${furiOn ? 'ON' : 'OFF'}`;
+furiBtnEl.classList.toggle('btn-active', furiOn);
+document.body.classList.toggle('no-furi', !furiOn);
+document.body.classList.toggle('theme-dark', darkTheme);
+document.getElementById('themeBtn').textContent = `Theme: ${darkTheme ? 'Dark' : 'Light'}`;
+document.getElementById('instantBtn').textContent = `Chấm ngay: ${instantCheck ? 'ON' : 'OFF'}`;
+document.getElementById('instantBtn').classList.toggle('btn-active', instantCheck);
+document.getElementById('pauseBtn').textContent = paused ? 'Tiếp tục' : 'Tạm dừng';
+document.getElementById('pauseBtn').classList.toggle('btn-active', paused);
+setFilter(currentFilter);
+renderQuiz();
+if (gradedOnce) {
+  let c = 0;
+  quizItems.forEach((it) => { if (userAnswers[it.origIdx] === it.correctOptionId) c++; });
+  const score = c * 2.5;
+  document.getElementById('headerScore').textContent = `Điểm: ${score} / 100`;
+  document.getElementById('scoreText').textContent = `${score} / 100 点 (${((c / 40) * 100).toFixed(1)}%)`;
+  document.getElementById('detailText').textContent = `Đúng ${c} / 40 câu (H29後-042B01 3級 生産管理オペレーション)`;
+  document.getElementById('passBadge').innerHTML = score >= 70
+    ? '<span class="badge-pass">ĐẠT / 合格 (≥ 70点)</span>'
+    : '<span class="badge-fail">CHƯA ĐẠT / 不合格 (&lt; 70点)</span>';
+  document.getElementById('resultBox').style.display = 'block';
+}
+renderTimer();
+
+setInterval(() => {
+  if (paused || secondsLeft <= 0) return;
+  secondsLeft--;
+  renderTimer();
+  if (secondsLeft % 10 === 0) saveState();
+}, 1000);
+</script>
+</body>
+</html>
